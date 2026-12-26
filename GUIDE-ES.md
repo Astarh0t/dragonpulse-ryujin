@@ -51,7 +51,7 @@ En el editor:
 - aparecen **líneas azules** cuando un borde o un centro queda alineado: la ventana se ajusta a ellas;
 - **Guardar** conserva la disposición, **Cancelar** (o Esc) vuelve atrás.
 
-**La barra también acompaña.** La barra de tareas animada forma parte de DragonPulse: toma sola los colores y el marco de tus temas, incluidos los creados con el kit para IA. En la pestaña **Barra**, elige **Añadida** (además de la de Windows) o **Reemplaza**, y después su lado. Si tapa ventanas de información, **Despejar las ventanas** las coloca al lado. Deja el aspecto en «Como el fondo» para que cambie a la vez que tu fondo, o elige un tema concreto.
+**La barra también acompaña.** La barra de tareas animada forma parte de DragonPulse: toma sola los colores y el marco de tus temas, incluidos los creados con el kit para IA. En la pestaña **Barra**, elige **Añadida** (además de la de Windows) o **Reemplaza**, y después su lado. Si tapa ventanas de información, **Despejar las ventanas** las coloca al lado. En **Contenido** eliges lo que muestra, como las mediciones del PC y las temperaturas del procesador y de la tarjeta gráfica. Deja el aspecto en «Como el fondo» para que cambie a la vez que tu fondo, o elige un tema concreto.
 
 ## La imagen ideal
 

@@ -20,7 +20,7 @@ Le fond d'écran animé et la barre des tâches de DragonPulse, réunis en un se
 - En plus de la barre de Windows, ou à sa place : « Éteinte » rend sa barre à Windows
 - En haut, en bas, à gauche ou à droite, en une ou deux parties
 - D'un clic, elle se replie en languette et laisse tout l'écran à vos fenêtres
-- Raccourcis, fenêtres ouvertes avec aperçu, mesures du PC, petites icônes de Windows
+- Raccourcis, fenêtres ouvertes avec aperçu, mesures du PC et températures, petites icônes de Windows
 
 ## Les deux ensemble
 
@@ -55,7 +55,7 @@ Vous avez déjà DragonPulse ou DragonPulse Barre ? Ryujin retrouve vos thèmes 
 **DragonPulse Ryujin is a free live wallpaper and animated taskbar in one app, for Windows 10 and 11.** Pick a theme and the whole desktop follows.
 
 - **Live wallpaper** with real-time PC stats: CPU, GPU, RAM, temperatures, network and drives; 4 themes included, 15 more to download
-- **Animated taskbar** that takes the frame, colours and font of your wallpaper, next to the Windows taskbar or in its place, on any side, in one or two parts
+- **Animated taskbar** that takes the frame, colours and font of your wallpaper, shows live PC stats and temperatures, sits next to the Windows taskbar or in its place, on any side, in one or two parts
 - **One settings window**, one preview, one-click updates
 - **Multi-monitor**, optional glowing outlines for Stardock Fences and PecoFence
 - **Make your own theme** from a single image or with an AI, using the [AI kit](KIT-IA.md) and the [guide](GUIDE-EN.md)

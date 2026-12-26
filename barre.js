@@ -27,8 +27,8 @@ const mel = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 const css = (c, a = 1) => `rgba(${c.map(Math.round).join()},${a})`;
 const BLANC = [255, 255, 255];
 const bosse = (d) => (Math.cos(Math.PI * Math.min(1, Math.abs(d))) + 1) / 2;
-/* Mesures inventées pour la page, qui bougent doucement. */
-const jauges = (s) => { const f = (a, b, c) => Math.round(a + b * Math.sin(s / 2.3 + c) + b * .6 * Math.sin(s / 1.1 + 2 * c)); return [f(24, 9, 0), f(41, 14, 1), f(58, 2, 2)]; };
+/* Mesures d'exemple, qui bougent doucement. */
+const jauges = (s) => { const f = (a, b, c) => Math.round(a + b * Math.sin(s / 2.3 + c) + b * .6 * Math.sin(s / 1.1 + 2 * c)); return [f(24, 9, 0), f(41, 14, 1), f(58, 2, 2), f(62, 3, 3), f(54, 2, 4)]; };
 
 class Barre {
   /** o : habit, bord (bas, haut, gauche, droite), part (tout, raccourcis, infos), taille des icônes en px, champ de recherche. */
@@ -41,10 +41,10 @@ class Barre {
   elements() {
     const p = this.o.part, v = [];
     if (p !== 'infos') { v.push({g: 'dem', nom: 'Démarrer'}, {g: 'rech', nom: 'Rechercher'}); APPS.forEach((a, i) => v.push({g: 'app', nom: a[1], id: a[0], n: a[2], actif: i === 1})); if (p === 'tout') v.push({g: 'trait'}); }
-    if (p !== 'raccourcis') { v.push({g: 'mes', nom: 'Processeur, carte graphique, mémoire'}); RAPIDES.forEach((r) => v.push({g: 'rap', id: r[0], nom: r[1]})); v.push({g: 'heure', nom: 'Heure et calendrier'}, {g: 'reg', nom: 'Réglages de la barre'}); }
+    if (p !== 'raccourcis') { v.push({g: 'mes', nom: 'Processeur, carte graphique, mémoire'}, {g: 'temp', nom: 'Températures du processeur et de la carte graphique'}); RAPIDES.forEach((r) => v.push({g: 'rap', id: r[0], nom: r[1]})); v.push({g: 'heure', nom: 'Heure et calendrier'}, {g: 'reg', nom: 'Réglages de la barre'}); }
     v.push({g: 'pli', nom: 'Replier la barre'}); return v;
   }
-  tailleDe(e, t) { const champ = this.o.champ && !this.vert; return {app: t, dem: t, rech: champ ? t * 3.3 : t * .86, rap: t * .58, reg: t * .86, pli: t * .44, trait: t * .12, mes: t * .92 * 3 + t * .28, heure: t * (this.vert ? .9 : 1.65)}[e.g]; }
+  tailleDe(e, t) { const champ = this.o.champ && !this.vert; return {app: t, dem: t, rech: champ ? t * 3.3 : t * .86, rap: t * .58, reg: t * .86, pli: t * .44, trait: t * .12, mes: t * .92 * 3 + t * .28, temp: t * .92 * 2 + t * .14, heure: t * (this.vert ? .9 : 1.65)}[e.g]; }
   dispose() {
     const long = this.vert ? this.H : this.L, el = this.elements(), T = this.o.taille, pad = T * .2 + (this.h.cadre ? 9 : 6) * T / 46, ep = T + 2 * pad, bout = pad * (this.h.cadre ? 1.35 : 1), G = T * 10 / 46;
     const somme = (t, g) => el.reduce((s, e) => s + this.tailleDe(e, t), 0) + g * (el.length - 1), k = Math.min(1, (long - 2 * bout - 2 * this.o.marge) / somme(T, G)), t = T * k, g = G * k;
@@ -94,8 +94,8 @@ class Barre {
       else if (x.g === 'rech') {
         const champ = this.o.champ && !this.vert, ht = champ ? t * .74 : l, z = mid(ht); rr(z, ht / 2, css(h.a, vise ? .28 : .13)); contour(z, ht / 2, css(h.a, vise ? .9 : .45), 1.2 * e);
         if (champ) { signe('loupe', [z[0] + ht * .2, z[1], ht * .7, ht], .6, css(h.a)); txt('Rechercher', ht * .38, z[0] + ht, z[1] + ht / 2, css(h.x, .85), 400, 'left'); } else signe('loupe', z, .44, css(h.a));
-      } else if (x.g === 'mes') {
-        const u = (l - 2 * t * .14) / 3; ['CPU', 'GPU', 'RAM'].forEach((n, k) => { const s = a + k * (u + t * .14), z = this.cote(s, base + (t - u) / 2, s + u, base + (t + u) / 2), cx = z[0] + u / 2, cy = z[1] + u / 2, arc = (v, co) => { c.beginPath(); c.arc(cx, cy, u * .46, -Math.PI / 2, -Math.PI / 2 + v * 2 * Math.PI); c.strokeStyle = co; c.lineWidth = u * .07; c.lineCap = 'round'; c.stroke(); }; arc(1, css(h.x, .14)); arc(V[k] / 100, css(mel(h.a, h.b, k * .5))); txt(V[k], u * .31, cx, cy - u * .1, css(h.x), 600); txt(n, u * .18, cx, cy + u * .2, css(h.x, .66)); });
+      } else if (x.g === 'mes' || x.g === 'temp') {
+        const chaud = x.g === 'temp', NOMS = chaud ? ['CPU', 'GPU'] : ['CPU', 'GPU', 'RAM'], N = NOMS.length, W = chaud ? V.slice(3) : V, u = (l - (N - 1) * t * .14) / N; NOMS.forEach((n, k) => { const s = a + k * (u + t * .14), z = this.cote(s, base + (t - u) / 2, s + u, base + (t + u) / 2), cx = z[0] + u / 2, cy = z[1] + u / 2, arc = (v, co) => { c.beginPath(); c.arc(cx, cy, u * .46, -Math.PI / 2, -Math.PI / 2 + v * 2 * Math.PI); c.strokeStyle = co; c.lineWidth = u * .07; c.lineCap = 'round'; c.stroke(); }; arc(1, css(h.x, .14)); arc(W[k] / 100, css(mel(h.a, h.b, chaud ? k : k * .5))); txt(W[k] + (chaud ? '°' : ''), u * .31, cx, cy - u * .1, css(h.x), 600); txt(n, u * .18, cx, cy + u * .2, css(h.x, .66)); });
       } else if (x.g === 'reg') {
         const z = mid(l), ra = l * (vise ? .5 : .46), cx = z[0] + z[2] / 2, cy = z[1] + z[3] / 2;
         if (this.dragon) c.drawImage(this.dragon, cx - ra, cy - ra, 2 * ra, 2 * ra);

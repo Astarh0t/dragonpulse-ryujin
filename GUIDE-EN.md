@@ -51,7 +51,7 @@ In the editor:
 - **blue lines** appear when an edge or a centre lines up: the panel snaps to it;
 - **Save** keeps the layout, **Cancel** (or Esc) goes back.
 
-**The taskbar follows too.** The animated taskbar is part of DragonPulse: it takes the colours and the frame of your themes by itself, including the ones made with the AI kit. In the **Bar** tab, choose **Added** (alongside the Windows taskbar) or **Replaces**, then its side. If it covers info panels, **Clear the windows** moves them beside it. Keep the look on “Same as the background” so it changes along with your wallpaper, or choose one theme.
+**The taskbar follows too.** The animated taskbar is part of DragonPulse: it takes the colours and the frame of your themes by itself, including the ones made with the AI kit. In the **Bar** tab, choose **Added** (alongside the Windows taskbar) or **Replaces**, then its side. If it covers info panels, **Clear the windows** moves them beside it. The switches choose what it shows, such as PC stats and the CPU and GPU temperatures. Keep the look on “Same as the background” so it changes along with your wallpaper, or choose one theme.
 
 ## The ideal image
 
