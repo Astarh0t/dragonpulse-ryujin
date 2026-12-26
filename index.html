@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DragonPulse Ryujin by ASTARHOT, fond d’écran animé et barre des tâches pour Windows</title>
+<meta name="description" content="Le fond d’écran animé et la barre des tâches de DragonPulse réunis en un seul logiciel gratuit pour Windows 10 et 11 : 19 thèmes, mesures du PC en direct, multi-écran. Live wallpaper and animated taskbar in one app.">
+<meta name="author" content="ASTARHOT">
+<link rel="icon" href="images/logo.webp">
+<link rel="canonical" href="https://astarh0t.github.io/dragonpulse-ryujin/">
+<meta property="og:title" content="DragonPulse Ryujin by ASTARHOT">
+<meta property="og:description" content="Votre fond d’écran et votre barre des tâches, enfin réunis.">
+<meta property="og:url" content="https://astarh0t.github.io/dragonpulse-ryujin/">
+<meta property="og:image" content="https://astarh0t.github.io/dragonpulse-ryujin/images/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  @font-face { font-family: "Chakra Petch"; font-weight: 400; src: url(polices/ChakraPetch-Regular.woff2) format("woff2"); }
+  @font-face { font-family: "Chakra Petch"; font-weight: 600; src: url(polices/ChakraPetch-SemiBold.woff2) format("woff2"); }
+  :root {
+    --nuit: #03090c; --trait: rgba(185,203,208,.18); --eclair: #3FE0E8; --argent: #B9CBD0; --ecume: #ECF6F7;
+    --titre: "Bahnschrift", "DIN Alternate", "Arial Narrow", sans-serif; --corps: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    --bord: clamp(1.25rem, 5vw, 5.5rem);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--nuit); color: var(--ecume); font: 400 1.0625rem/1.55 var(--corps); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  img, video, canvas { display: block; max-width: 100%; }
+  img { height: auto; }
+  a { color: var(--eclair); }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--eclair); outline-offset: 3px; border-radius: 6px; }
+  h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+  h1, h2, h3 { font-family: var(--titre); font-weight: 600; line-height: 1.04; letter-spacing: -.012em; text-wrap: balance; }
+  h2 { font-size: clamp(2.1rem, 4.4vw, 4rem); }
+  h3 { font-size: 1.35rem; line-height: 1.15; }
+  .chapeau { color: var(--argent); font-size: 1.15rem; max-width: 36rem; margin-top: .9rem; text-wrap: pretty; }
+  section { padding: clamp(2.6rem, 4.6vw, 4.8rem) var(--bord); }
+  .large { max-width: 100rem; margin-inline: auto; }
+
+  /* la barre de la page */
+  #barres canvas { position: fixed; z-index: 50; pointer-events: none; max-width: none; transition: transform .55s cubic-bezier(.2,.8,.2,1); }
+  #barres .bas { left: 0; bottom: 0; } #barres .haut { left: 0; top: 0; } #barres .gauche { left: 0; top: 0; } #barres .droite { right: 0; top: 0; }
+  .cachee #barres .bas { transform: translateY(101%); } .cachee #barres .haut { transform: translateY(-101%); } .cachee #barres .gauche { transform: translateX(-101%); } .cachee #barres .droite { transform: translateX(101%); }
+
+  /* une barre sur le côté : la page s'écarte, comme les fenêtres du bureau */
+  .cotes { --bord: max(clamp(1.25rem, 5vw, 5.5rem), 6.2rem); }
+
+  /* accueil */
+  .accueil { position: relative; height: 100svh; min-height: 39rem; max-height: 75vw; padding: 0; isolation: isolate; overflow: clip; display: flex; flex-direction: column; }
+  .fonds { position: absolute; inset: 0; z-index: -2; background: #000; }
+  .fonds > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; opacity: 0; transition: opacity .7s; }
+  .fonds > .vu { opacity: 1; }
+  .accueil::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgba(2,6,9,.9), rgba(2,6,9,.62) 27%, transparent 46%), linear-gradient(0deg, var(--nuit), transparent 14%); }
+  .marque { display: flex; align-items: center; gap: .7rem; padding: 1.4rem var(--bord); font-family: var(--titre); font-size: 1.05rem; }
+  .marque img { width: 2.2rem; border-radius: 8px; } .marque span { color: var(--argent); }
+  .accroche { margin: auto 0; padding: 0 var(--bord) 7rem; max-width: 44rem; }
+  .accroche h1 { font-size: clamp(3.2rem, 5.6vw, 6.6rem); letter-spacing: -.025em; }
+  .accroche > p { font-size: clamp(1.2rem, 1.6vw, 1.6rem); line-height: 1.35; margin-top: 1rem; max-width: 27rem; }
+  .atelier { margin-top: 1.8rem; display: grid; gap: 1rem; width: min(100%, 27rem); }
+  .habits { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; }
+  .habits button { aspect-ratio: 1; border-radius: 11px; background: var(--i) center / cover; box-shadow: inset 0 0 0 1px rgba(255,255,255,.28); transition: box-shadow .15s, transform .15s; }
+  .habits button:hover { transform: translateY(-2px); } .habits button[aria-pressed=true] { box-shadow: 0 0 0 2px var(--nuit), 0 0 0 4.5px var(--eclair); }
+  .segments { display: flex; gap: .8rem; flex-wrap: wrap; }
+  .segments div { display: flex; padding: 3px; border-radius: 11px; background: rgba(12,16,22,.82); box-shadow: inset 0 0 0 1px var(--trait); }
+  .segments button { padding: .5rem .85rem; border-radius: 8px; font-size: .98rem; line-height: 1.2; }
+  .segments button:hover { background: rgba(255,255,255,.08); } .segments button[aria-pressed=true] { background: var(--eclair); color: #032328; font-weight: 600; }
+  .nom-habit { font: 600 1.05rem/1 var(--titre); min-height: 1.05rem; }
+
+  /* film */
+  .film { padding-top: 1.6rem; }
+  .dalle { position: relative; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px var(--trait), 0 60px 140px -40px rgba(63,224,232,.28); background: #000; aspect-ratio: 16 / 9; max-width: 112rem; margin: 0 auto; }
+  .dalle video { width: 100%; height: 100%; }
+  .son { position: absolute; top: clamp(.7rem, 1.6vw, 1.4rem); right: clamp(.7rem, 1.6vw, 1.4rem); padding: .85rem 1.25rem; border-radius: 999px; background: rgba(3,9,12,.78); box-shadow: inset 0 0 0 1.5px var(--eclair); font: 600 1.05rem/1 var(--titre); }
+  .son:hover { background: var(--eclair); color: #032328; }
+
+  /* habits */
+  .tuiles { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(.7rem, 1.2vw, 1.2rem); margin-top: 1.9rem; }
+  .tuile { position: relative; display: block; width: 100%; text-align: left; aspect-ratio: 16 / 8.2; border-radius: 14px; overflow: hidden; background: #000 var(--i) 50% 24% / cover; box-shadow: 0 0 0 1px var(--trait); transition: box-shadow .2s; }
+  .tuile:hover { box-shadow: 0 0 0 2px var(--eclair); }
+  .tuile b { position: absolute; left: 1.2rem; top: 1rem; font: 600 1.3rem/1.1 var(--titre); color: #fff; text-shadow: 0 1px 14px rgba(0,0,0,.8); }
+  .tuile canvas { position: absolute; left: 0; bottom: 0; width: 100%; height: 45%; }
+  .verres .tuile { aspect-ratio: 16 / 4.3; } .verres .tuile canvas { height: 88%; }
+
+  .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: clamp(1.5rem, 4vw, 4.5rem); align-items: center; }
+  .duo.inverse { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+  .ecran { border-radius: 14px; box-shadow: 0 0 0 1px var(--trait), 0 50px 120px -40px rgba(63,224,232,.3); width: 100%; }
+  .bouton { display: inline-block; margin-top: 1.4rem; padding: .95rem 1.5rem; border-radius: 999px; background: var(--eclair); color: #032328; font: 600 1.1rem/1 var(--titre); text-decoration: none; }
+  .bouton:hover { background: #9ff4f8; }
+
+  /* de tout près */
+  .pres { padding-inline: 0; overflow: clip; background: linear-gradient(180deg, transparent, #071419 40%, transparent); }
+  .pres h2, .pres ul { padding-inline: var(--bord); }
+  .pres .gros { width: min(118rem, 150%); max-width: none; margin: 1.6rem 0 0 var(--bord); }
+  .faits { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem clamp(1.4rem, 2.6vw, 3rem); margin-top: 2.2rem; }
+  .faits p { color: var(--argent); font-size: 1rem; margin-top: .35rem; text-wrap: pretty; }
+
+  .liste { display: grid; gap: 1.1rem; margin-top: 1.5rem; } .liste dt { font: 600 1.2rem/1.2 var(--titre); } .liste dd { color: var(--argent); }
+
+  .mesures { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem 3rem; align-items: end; }
+  .chiffre { font: 300 clamp(4rem, 8.4vw, 8.6rem)/.9 var(--titre); letter-spacing: -.03em; white-space: nowrap; } .chiffre small { font-size: .4em; color: #8FF3F7; margin-left: .12em; letter-spacing: 0; }
+  .mesures p { color: var(--argent); margin-top: .8rem; } .note { color: #8fa6ac; font-size: .92rem; margin-top: 1.6rem; }
+
+  .paire { display: grid; grid-template-columns: 1fr 1fr; margin-top: 2rem; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px var(--trait); }
+  .moitie { position: relative; padding: clamp(1.4rem, 2.6vw, 2.6rem); min-height: 27rem; display: flex; flex-direction: column; justify-content: flex-end; background: linear-gradient(0deg, rgba(2,7,10,.95) 18%, rgba(2,7,10,.45) 62%, transparent), var(--i) 50% 20% / cover; }
+  .moitie h3 { font-size: clamp(1.7rem, 2.6vw, 2.5rem); } .moitie p { color: #d5e2e5; margin-top: .6rem; max-width: 30rem; }
+  .moitie .bouton { align-self: flex-start; }
+  .ensemble { font: 600 clamp(1.3rem, 2.2vw, 2rem)/1.25 var(--titre); margin-top: 1.8rem; text-wrap: balance; }
+  footer { padding: 1rem var(--bord) 9.5rem; color: #8fa6ac; font-size: .95rem; display: flex; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; } footer b { color: var(--eclair); font-weight: 600; } footer a { color: inherit; }
+
+  /* essai interactif */
+  .entete { display: flex; justify-content: space-between; align-items: end; gap: 1rem 3rem; }
+  .entete h2 { flex: 1 1 auto; } .entete .chapeau { flex: 0 1 30rem; margin: 0; font-size: 1.08rem; }
+  .essai { max-width: max(56rem, calc((100svh - 15rem) * 1.6 + 18.2rem)); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 1.2rem; margin-top: 1.8rem; align-items: stretch; }
+  .bureau { position: relative; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--trait), 0 40px 120px -40px rgba(63,224,232,.35); container-type: inline-size; user-select: none; }
+  .bureau video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .fen { position: absolute; touch-action: none; cursor: grab; transition: left .5s cubic-bezier(.2,.8,.2,1), top .5s cubic-bezier(.2,.8,.2,1), width .5s cubic-bezier(.2,.8,.2,1), opacity .3s; }
+  .fen.tenue { cursor: grabbing; transition: none; z-index: 5; }
+  .fen[hidden] { display: none; }
+  .fen img { width: 100%; pointer-events: none; }
+  .fen::before { content: ""; position: absolute; inset: 1.6%; border-radius: 8px; box-shadow: 0 0 0 0 transparent; transition: box-shadow .2s; }
+  .fen:hover::before, .fen.tenue::before { box-shadow: 0 0 0 2px var(--eclair), 0 0 40px rgba(63,224,232,.35); }
+  .fen i { position: absolute; width: 1.5rem; height: 1.5rem; right: 0; bottom: 0; cursor: nwse-resize; opacity: 0; transition: opacity .2s; }
+  .fen i::after { content: ""; position: absolute; right: 5px; bottom: 5px; width: 12px; height: 12px; background: var(--eclair); border-radius: 3px; }
+  .fen:hover i, .fen.tenue i { opacity: 1; }
+  .repere { position: absolute; background: var(--eclair); box-shadow: 0 0 12px var(--eclair); pointer-events: none; z-index: 6; }
+  .volet { background: #0b0c10; border-radius: 14px; box-shadow: 0 0 0 1px var(--trait); padding: 1.1rem; display: flex; flex-direction: column; gap: 1.1rem; }
+  .volet h3 { font: 600 .95rem/1 var(--corps); color: var(--argent); letter-spacing: 0; margin-bottom: .6rem; }
+  .choixt { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .choixt button { position: relative; padding: 0; border-radius: 8px; overflow: hidden; aspect-ratio: 16 / 10; box-shadow: 0 0 0 1px var(--trait); }
+  .choixt button[aria-pressed=true] { box-shadow: 0 0 0 2px var(--eclair); }
+  .choixt img { width: 100%; height: 100%; object-fit: cover; }
+  .ranger { display: grid; grid-template-columns: repeat(3, 1fr); gap: .45rem; }
+  .ranger button { padding: .6rem .2rem; border-radius: 8px; background: #15181f; font-size: .88rem; box-shadow: inset 0 0 0 1px var(--trait); }
+  .ranger button:hover { box-shadow: inset 0 0 0 1px var(--eclair); }
+  .bascules { display: grid; }
+  .bascules button { display: flex; align-items: center; justify-content: space-between; padding: .34rem 0; font-size: .98rem; text-align: left; }
+  .bascules button::after { content: ""; width: 2.3rem; height: 1.25rem; border-radius: 1rem; background: radial-gradient(circle at .63rem 50%, #97a6aa .36rem, transparent .4rem) #262a34; }
+  .bascules button[aria-pressed=true]::after { background: radial-gradient(circle at 1.67rem 50%, #04262a .36rem, transparent .4rem) var(--eclair); }
+  .note { color: #8fa6ac; font-size: .95rem; margin-top: 1rem; max-width: 60rem; }
+
+  /* deux écrans, chacun réglé à part */
+  .ecrans2 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 clamp(1.5rem, 3.5vw, 4rem); align-items: end; max-width: 100rem; margin: 2.2rem auto 0; }
+  .poste { display: contents; }
+  .poste .appareil { grid-row: 1; } .poste .regle { grid-row: 2; align-self: start; padding-top: 1.6rem; }
+  .dalle2 { position: relative; overflow: hidden; background: #000; border: clamp(5px, .55vw, 9px) solid #14181c; border-radius: 14px; box-shadow: 0 0 0 1px rgba(185,203,208,.28), 0 40px 110px -30px var(--halo); transition: box-shadow .6s; container-type: inline-size; }
+  .dalle2 video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s; }
+  .dalle2 .p { position: absolute; transition: left .55s cubic-bezier(.2,.8,.2,1), top .55s cubic-bezier(.2,.8,.2,1), opacity .3s, transform .4s cubic-bezier(.2,.8,.2,1); }
+  .dalle2 .p.non { opacity: 0; transform: scale(.9); }
+  .dalle2.repos video, .dalle2.repos .p { opacity: 0; }
+  .dalle2::before { content: "Votre fond d’écran habituel"; position: absolute; inset: 0; display: grid; place-content: center; font-size: clamp(.95rem, 1.2vw, 1.2rem); color: #c4d0d6; background: radial-gradient(120% 90% at 30% 110%, #4a5d6b, transparent 60%), linear-gradient(160deg, #1d2830, #33434e); }
+  .portable::after { content: ""; display: block; height: clamp(9px, 1.1vw, 18px); margin: 0 -5.5%; border-radius: 3px 3px 14px 14px; background: linear-gradient(180deg, #59646a, #20272b 40%, #14191c); }
+  .portable .dalle2 { border-radius: 14px 14px 0 0; }
+  .externe::after { content: ""; display: block; width: 30%; height: clamp(26px, 4.4vw, 74px); margin: 0 auto; background: linear-gradient(90deg, #171c20, #3a444a 50%, #171c20); clip-path: polygon(38% 0, 62% 0, 64% 84%, 100% 90%, 100% 100%, 0 100%, 0 90%, 36% 84%); }
+  .regle > div:first-child { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .regle h3 { font-size: 1.3rem; } .regle h3 small { font: 400 .98rem/1 var(--corps); color: var(--argent); margin-left: .5rem; letter-spacing: 0; }
+  .marche { display: inline-flex; align-items: center; gap: .6rem; font-size: .95rem; color: var(--argent); padding: .3rem 0; }
+  .marche::after { content: ""; width: 2.3rem; height: 1.25rem; border-radius: 1rem; background: radial-gradient(circle at .63rem 50%, #97a6aa .36rem, transparent .4rem) #262a34; }
+  .marche[aria-pressed=true]::after { background: radial-gradient(circle at 1.67rem 50%, #04262a .36rem, transparent .4rem) var(--eclair); }
+  .regle .choixt { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: .9rem 0; max-width: 34rem; }
+  .puces { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .puces button { padding: .5rem .85rem; border-radius: 999px; font-size: .93rem; color: var(--argent); box-shadow: inset 0 0 0 1px var(--trait); }
+  .puces button:hover { box-shadow: inset 0 0 0 1px var(--eclair); }
+  .puces button[aria-pressed=true] { background: rgba(63,224,232,.16); color: var(--ecume); box-shadow: inset 0 0 0 1px var(--eclair); }
+  .regle.eteint .choixt, .regle.eteint .puces { opacity: .35; }
+
+  /* pleine largeur : une image, un texte posé dessus */
+  .pleine { position: relative; padding: 0; isolation: isolate; overflow: clip; }
+  .pleine > a { display: block; } .pleine img, .pleine video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 100svh; object-fit: cover; }
+  .pleine .texte { position: absolute; left: 0; right: 0; bottom: 0; padding: 9rem var(--bord) clamp(2rem, 4vw, 4rem); background: linear-gradient(0deg, rgba(2,7,10,.96) 12%, rgba(2,7,10,.72) 48%, transparent); display: flex; justify-content: space-between; align-items: end; gap: 1.5rem 4rem; flex-wrap: wrap; }
+  .pleine .chapeau { margin: 0; flex: 0 1 34rem; }
+
+  /* créer */
+  .deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 4rem); margin-top: 2.4rem; }
+  .avantapres { position: relative; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px var(--trait); }
+  .avantapres img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .avantapres img + img { clip-path: inset(0 0 0 var(--c, 50%)); }
+  .avantapres::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--c, 50%); width: 3px; margin-left: -1px; background: #fff; box-shadow: 0 0 24px 4px var(--eclair); pointer-events: none; }
+  .avantapres input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; z-index: 2; }
+  .discussion { border-radius: 14px; background: #0b0c10; box-shadow: 0 0 0 1px var(--trait); aspect-ratio: 16 / 10; padding: clamp(1rem, 2.2vw, 2.2rem); display: flex; flex-direction: column; justify-content: center; gap: 1rem; font-size: clamp(.9rem, 1.15vw, 1.12rem); }
+  .discussion p { padding: .8rem 1.1rem; border-radius: 14px; max-width: 85%; background: #171b23; }
+  .discussion .moi { align-self: end; background: #0f3c42; }
+  .deux h3 { margin-top: 1.3rem; font-size: 1.7rem; }
+  .deux h3 + p { color: var(--argent); margin-top: .5rem; max-width: 36rem; }
+
+  /* galerie */
+  .galerie { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; margin-top: 2.2rem; grid-auto-flow: dense; }
+  .galerie button { position: relative; padding: 0; border-radius: 10px; overflow: hidden; aspect-ratio: 16 / 10; display: block; }
+  .galerie .g { grid-column: span 2; grid-row: span 2; }
+  .galerie img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+  .galerie button:hover img { transform: scale(1.035); }
+  .galerie span { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.4rem .9rem .7rem; text-align: left; font: 600 1.05rem/1.1 var(--titre); background: linear-gradient(0deg, rgba(0,0,0,.82), transparent); }
+  .galerie .g span { font-size: 1.6rem; padding: 4rem 1.3rem 1.1rem; }
+  dialog { padding: 0; border: 0; background: none; max-width: 96vw; max-height: 96vh; }
+  dialog::backdrop { background: rgba(0,0,0,.9); }
+  dialog img { max-width: 96vw; max-height: 92vh; border-radius: 10px; }
+  dialog button { position: fixed; top: 1rem; right: 1rem; width: 3rem; height: 3rem; border-radius: 50%; background: rgba(20,30,34,.9); font-size: 1.5rem; line-height: 1; }
+
+  .etapes { list-style: none; counter-reset: e; margin: 1.6rem 0 0; padding: 0; }
+  .etapes li { counter-increment: e; display: grid; grid-template-columns: 3.2rem 1fr; padding: .9rem 0; border-top: 1px solid var(--trait); color: var(--argent); }
+  .etapes li::before { content: counter(e); font: 300 2.4rem/1 var(--titre); color: var(--eclair); }
+  .etapes b { display: block; color: var(--ecume); font: 600 1.25rem/1.3 var(--titre); }
+  details { border-top: 1px solid var(--trait); }
+  .questions { margin-top: 1.6rem; }
+  summary { cursor: pointer; padding: .9rem 0; font: 600 1.15rem/1.3 var(--titre); list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--eclair); font-size: 1.5rem; line-height: 1; transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { padding-bottom: 1rem; color: var(--argent); }
+  code { font-family: "Cascadia Mono", Consolas, monospace; font-size: .9em; color: var(--ecume); overflow-wrap: anywhere; }
+
+
+  /* ---- propre à cette page */
+  .panneaux { position: absolute; z-index: -1; right: var(--bord); top: 50%; transform: translateY(-54%); width: min(22vw, 25rem, 40svh); display: grid; gap: .6rem; }
+  .panneaux img { width: 100%; animation: pose .5s both cubic-bezier(.2,.8,.2,1); } .panneaux img:nth-child(2) { animation-delay: .06s; } .panneaux img:nth-child(3) { animation-delay: .12s; }
+  @keyframes pose { from { opacity: 0; transform: translateX(3rem); } }
+  .accroche h1 { font-size: clamp(3rem, 5.4vw, 6.4rem); line-height: .96; }
+  .habits button { aspect-ratio: 16 / 10; background-position: 50% 24%; }
+  .boutons { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.2rem; } .precision { color: var(--argent); font-size: .98rem; margin-top: 1rem; }
+  #barreb { position: absolute; left: 0; bottom: 0; width: 100%; height: 14%; z-index: 4; pointer-events: none; }
+  .serre { padding-top: 1rem; }
+  .onglets { display: flex; width: max-content; max-width: 100%; margin: 2rem auto 1.2rem; padding: 4px; border-radius: 13px; background: #0b0c10; box-shadow: inset 0 0 0 1px var(--trait); }
+  .onglets button { padding: .8rem 1.8rem; border-radius: 10px; font: 600 1.1rem/1 var(--titre); } .onglets button[aria-selected=true] { background: var(--eclair); color: #032328; }
+  .fenetre { max-width: min(78rem, 128svh); margin: 0 auto; } .fenetre img[hidden] { display: none; }
+  .faits.trois { grid-template-columns: repeat(3, 1fr); }
+  .mesures { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); }
+  .mesures { align-items: start; }
+  .famille { display: grid; grid-template-columns: 1.7fr 1fr 1fr; margin-top: 2rem; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px var(--trait); }
+  .bas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 6vw, 6rem); }
+  .etapes li { grid-template-columns: 3.2rem minmax(0, 1fr); }
+  .legende { position: relative; min-height: min(100svh, 62vw); padding-block: clamp(5rem, 10vw, 10rem); display: flex; align-items: center; justify-content: flex-end; isolation: isolate; overflow: clip; }
+  .legende video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 30%; z-index: -2; }
+  .legende::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(270deg, rgba(2,8,11,.95) 22%, rgba(2,8,11,.6) 48%, transparent 72%), linear-gradient(0deg, var(--nuit), transparent 18%, transparent 84%, var(--nuit)); }
+  .legende > div { width: min(37rem, 100%); }
+  .legende h2 { font-size: clamp(2.6rem, 5vw, 4.8rem); } .legende h2 span { display: block; font: 500 clamp(6rem, 13vw, 12.5rem)/1.05 "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", serif; letter-spacing: 0; text-shadow: 0 0 70px rgba(63,224,232,.75); }
+  .legende p { margin-top: 1.2rem; font-size: 1.15rem; line-height: 1.6; color: #dbe7ea; text-wrap: pretty; } .legende .sceau { font: 600 1.2rem/1.4 var(--titre); color: var(--eclair); }
+  @media (max-width: 62rem) { .duo, .duo.inverse, .bas, .essai { grid-template-columns: minmax(0, 1fr); } .faits { grid-template-columns: 1fr 1fr; } .entete { display: block; } .entete .chapeau { margin-top: .9rem; } .volet { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); } #choix { grid-template-columns: repeat(4, 1fr); } .famille { grid-template-columns: 1fr; } .famille .moitie { min-height: 19rem; } }
+  @media (max-width: 46rem) {
+    .accueil { max-height: none; } .accueil::after { background: linear-gradient(0deg, var(--nuit) 6%, rgba(2,6,9,.86) 50%, rgba(2,6,9,.12) 78%); }
+    .panneaux { display: none; } .accroche { margin-bottom: 0; padding-bottom: 6.6rem; } .accroche h1 { font-size: 3rem; } .segments { gap: .55rem; } .segments button { padding: .5rem .62rem; font-size: .92rem; }
+    .tuiles, .mesures, .deux, .ecrans2 { grid-template-columns: minmax(0, 1fr); } .verres .tuile { aspect-ratio: 16 / 6; } .pres .gros { width: 210%; }
+    .poste { display: block; margin-bottom: 2.6rem; } .portable { padding: 0 5%; } .galerie { grid-template-columns: 1fr 1fr; } .galerie span { font-size: .92rem; } .galerie .g span { font-size: 1.3rem; }
+    .pleine .texte { position: static; padding: 1.5rem var(--bord) 2.5rem; background: none; } .pleine video { aspect-ratio: 4 / 3; } .discussion { aspect-ratio: auto; }
+    .legende { align-items: flex-end; min-height: 100svh; } .legende video { height: 60%; object-position: 30% 30%; } .legende::after { background: linear-gradient(0deg, var(--nuit) 42%, rgba(2,8,11,.6) 62%, transparent 82%); }
+    .onglets button { padding: .75rem 1.1rem; font-size: 1rem; }
+  }
+  @media (max-width: 30rem) { .faits, .faits.trois { grid-template-columns: 1fr; gap: 1.1rem; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div id="barres" role="img" aria-label="La barre de DragonPulse Ryujin, affichée sur le bord de la page"></div>
+
+<main>
+<section class="accueil" data-habit="choix">
+  <div class="fonds" id="fonds" aria-hidden="true"></div>
+  <div class="panneaux" id="panneaux" aria-hidden="true"></div>
+  <div class="marque"><img src="images/logo.webp" alt="" width="35" height="35"><div>DragonPulse Ryujin <span>by ASTARHOT</span></div></div>
+  <div class="accroche">
+    <h1>DragonPulse Ryujin</h1>
+    <p>Votre fond d’écran et votre barre des tâches, enfin réunis. Changez de thème : tout le bureau suit.</p>
+    <div class="atelier">
+      <div class="nom-habit" id="nom" aria-live="polite"></div>
+      <div class="habits" id="habits" role="group" aria-label="Thème du bureau"></div>
+      <div class="segments">
+        <div id="places" role="group" aria-label="Place de la barre"><button data-v="bas">Bas</button><button data-v="haut">Haut</button><button data-v="gauche">Gauche</button><button data-v="droite">Droite</button></div>
+        <div id="parts" role="group" aria-label="Une ou deux barres"><button data-v="une">En une</button><button data-v="deux">En deux</button></div>
+      </div>
+    </div>
+    <div class="boutons"><a class="bouton" href="https://github.com/Astarh0t/dragonpulse-ryujin/releases/latest/download/DragonPulseRyujin.exe">Télécharger pour Windows</a></div>
+    <div class="precision">Gratuit. Un seul fichier de 12,3 Mo, Windows 10 et 11.</div>
+  </div>
+</section>
+
+<section class="film" id="film-ryujin" data-habit="cachee">
+  <div class="dalle"><video id="film" src="videos/film.mp4" poster="images/film.webp" muted loop playsinline preload="metadata"></video><button class="son" id="son">Regarder avec le son</button></div>
+</section>
+
+<section id="essai" class="serre" data-habit="cachee">
+  <div class="entete"><h2>Composez votre bureau, ici même</h2><p class="chapeau">Glissez une fenêtre, tirez un coin, changez de thème. Dans le logiciel, c’est exactement ce geste.</p></div>
+  <div class="essai">
+    <div class="bureau" id="bureau"><video autoplay muted loop playsinline poster="images/coeur-ia.webp" src="videos/fond-coeur-ia.mp4" aria-hidden="true"></video><canvas id="barreb" aria-hidden="true"></canvas></div>
+    <div class="volet">
+      <div><h3>Thème</h3><div class="choixt" id="choix"></div></div>
+      <div><h3>Ranger les fenêtres</h3><div class="ranger" id="ranger"><button data-r="gauche">À gauche</button><button data-r="deux">2 côtés</button><button data-r="droite">À droite</button></div></div>
+      <div><h3>Fenêtres</h3><div class="bascules" id="bascules"></div></div>
+    </div>
+  </div>
+  <p class="note">Valeurs d’exemple. Sur votre PC, elles viennent de votre processeur, de votre carte graphique, de vos disques et de votre réseau, en direct.</p>
+</section>
+
+<section id="themes" class="serre" data-habit="encre-ronin">
+  <div class="entete"><h2>19 thèmes, et chacun habille la barre</h2><p class="chapeau">Quatre sont dans le logiciel. Les autres se téléchargent depuis ses réglages, bouton « Thèmes en ligne ». Cliquez pour les voir en grand.</p></div>
+  <div class="galerie" id="galerie"></div>
+</section>
+
+<section class="pres" data-habit="encre-ronin">
+  <h2>La barre, de tout près</h2>
+  <img class="gros" src="images/grossir.webp" loading="lazy" alt="Gros plan : les icônes grandissent sous la souris et montrent leur nom">
+  <ul class="faits">
+    <li><h3>Elle remplace, ou elle s’ajoute</h3><p>À la place de la barre de Windows, ou en plus. « Éteinte » rend sa barre à Windows.</p></li>
+    <li><h3>Un clic, et elle s’efface</h3><p>La petite flèche la replie en languette : vos fenêtres prennent tout l’écran. Essayez sur cette page.</p></li>
+    <li><h3>Vos fenêtres se rangent</h3><p>Elles s’arrêtent au bord de la barre et se recalent quand vous la déplacez.</p></li>
+    <li><h3>Votre PC en direct</h3><p>Processeur, carte graphique et mémoire dans trois anneaux.</p></li>
+    <li><h3>Vos fenêtres ouvertes</h3><p>Des points sous chaque icône, et un aperçu au passage de la souris.</p></li>
+    <li><h3>Vos raccourcis à portée</h3><p>Wi-Fi, Bluetooth, son, micro, batterie, capture, bureau, verrouillage : gardez ceux qui vous servent.</p></li>
+    <li><h3>Les petites icônes de Windows</h3><p>Une flèche ouvre celles que Windows garde cachées.</p></li>
+    <li><h3>Le dragon ouvre les réglages</h3><p>Au bout de la barre, il vous y mène d’un clic.</p></li>
+  </ul>
+</section>
+
+<section data-habit="coeur-ia"><div class="large duo">
+  <div><h2>Une seule barre, ou deux.</h2><p class="chapeau">Gardez tout ensemble, ou séparez : les mesures et l’heure en haut, les raccourcis à droite. Chaque moitié choisit son côté, et les fenêtres d’infos du fond se rangent à côté.</p><button class="bouton" id="essai-deux">Essayer en deux</button></div>
+  <img class="ecran" src="images/deux.webp" width="2560" height="1440" loading="lazy" alt="Un bureau au thème Cœur d’IA : mesures et heure dans une barre en haut, raccourcis dans une barre à droite">
+</div></section>
+
+<section class="verres serre" data-habit="verre-clair"><div class="large">
+  <h2>Envie de verre plutôt que d’un cadre ?</h2>
+  <p class="chapeau">Quatre verres habillent la barre au-dessus de n’importe quel fond. Cliquez pour en poser un sur cette page.</p>
+  <div class="tuiles" id="verres"></div>
+</div></section>
+
+<section id="reglages" data-habit="cachee">
+  <h2 style="text-align:center">Une seule fenêtre règle tout</h2>
+  <div class="onglets" role="tablist" aria-label="Onglets des réglages"><button role="tab" aria-selected="true" aria-controls="vue-fond" id="o-fond">Fond d’écran</button><button role="tab" aria-selected="false" aria-controls="vue-barre" id="o-barre">Barre</button></div>
+  <div class="fenetre"><img class="ecran" id="vue-fond" role="tabpanel" aria-labelledby="o-fond" src="images/reglages-fond.webp" width="2340" height="1576" loading="lazy" alt="L’onglet Fond d’écran : aperçu du bureau, grille des thèmes, effets, affichage et barre des tâches animée"><img class="ecran" id="vue-barre" role="tabpanel" aria-labelledby="o-barre" src="images/reglages-barre.webp" width="2340" height="1576" loading="lazy" hidden alt="L’onglet Barre : place et taille, habit, contenu, raccourcis, avec le même aperçu du bureau"></div>
+  <ul class="faits trois large">
+    <li><h3>Le même aperçu pour les deux</h3><p>Le fond, ses fenêtres et la barre, comme sur votre écran, avant d’enregistrer.</p></li>
+    <li><h3>Des effets à votre goût</h3><p>De discrets à spectaculaires. Ils s’intensifient quand votre PC travaille.</p></li>
+    <li><h3>Rien ne se recouvre</h3><p>Si la barre passe sur une fenêtre d’infos, « Dégager les fenêtres » les range à côté.</p></li>
+  </ul>
+</section>
+
+<section id="ecrans" class="serre" data-habit="cachee">
+  <div class="entete"><h2>À chaque écran son ambiance</h2><p class="chapeau">Chacun a son thème et ses fenêtres d’infos, et la barre peut s’afficher sur tous. Essayez, les deux se règlent séparément.</p></div>
+  <div class="ecrans2" id="duo"></div>
+  <p class="note">Débranchez un écran, puis rebranchez-le : DragonPulse Ryujin retrouve son thème et ses fenêtres tout seul.</p>
+</section>
+
+<section class="pleine" data-habit="cachee">
+  <video autoplay muted loop playsinline preload="none" poster="images/fences.webp"><source src="videos/fences.mp4" type="video/mp4"></video>
+  <div class="texte"><h2>Fences ou PecoFence ?<br>Vos cadres s’illuminent.</h2><p class="chapeau">Activez l’option, et vos cadres s’entourent d’une lumière aux couleurs du thème. Néon animé, trait fin ou simple lueur, sans toucher à vos icônes. « Ranger » place vos mesures autour, sans cacher un seul titre.</p></div>
+</section>
+
+<section id="creer" data-habit="cachee">
+  <h2>Votre image devient un fond vivant</h2>
+  <div class="deux">
+    <div>
+      <div class="avantapres" id="avantapres"><img src="images/cerisiers-brut.webp" alt="L’image de départ : un temple sous des cerisiers en fleurs." loading="lazy"><img src="images/nuit-cerisiers.webp" alt="Le même décor devenu un thème avec ses fenêtres d’infos." loading="lazy"><input type="range" min="0" max="100" value="58" aria-label="Comparer l’image de départ et le thème"></div>
+      <h3>Avec une simple image</h3><p>Bouton « Ajouter un fond », choisissez une photo ou un dessin. Le logiciel la met à la taille de l’écran, repère ses lumières et les anime.</p>
+    </div>
+    <div>
+      <div class="discussion"><small style="color:#8fa6ac">Exemple d’échange</small><p class="moi">Voici le kit DragonPulse. Je voudrais un phare dans la tempête, bleu nuit et orange.</p><p>Très bien. Les fenêtres d’infos plutôt à gauche, à droite, ou des deux côtés ?</p><p class="moi">À droite, avec un cadre en laiton.</p><p>C’est prêt : l’image, le cadre, les couleurs et les animations. Ajoutez ces fichiers dans DragonPulse.</p></div>
+      <h3>Avec ChatGPT ou Claude</h3><p>Bouton « Copier le kit pour IA », collez-le dans la discussion, décrivez votre idée. L’IA prépare le thème, vous l’ajoutez d’un clic, et la barre en prend aussitôt le cadre et les couleurs. <a href="KIT-IA.md" download>Télécharger le kit</a> ou <a href="GUIDE-CREATION-FONDS.md" download>le guide</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section data-habit="dragon-orage"><div class="large">
+  <div class="mesures"><h2>Et votre PC ne sent rien.</h2><div><div class="chiffre">0,02<small>%</small></div><p>de processeur pour le fond, et 86 Mo de mémoire</p></div><div><div class="chiffre">0,02<small>%</small></div><p>de processeur pour la barre au repos, et 82 Mo</p></div></div>
+  <p class="chapeau" style="max-width:52rem">Seul ce qui bouge est redessiné. Et dès qu’une fenêtre ou un jeu couvre le bureau, que l’écran se verrouille ou que le PC passe sur batterie, le fond se met en pause.</p>
+  <p class="note">Mesurés séparément en décembre 2026, sur un PC de 24 cœurs en 2560 × 1600 : le fond affiché sans fenêtres d’infos, la barre en deux parties, souris immobile. Avec le tableau de bord complet, le fond demande 0,05 % du processeur et 126 Mo.</p>
+</div></section>
+
+<section data-habit="encre-ronin"><div class="large">
+  <h2>Trois logiciels, à vous de choisir</h2>
+  <div class="famille">
+    <div class="moitie" style="--i:url(images/deux.webp)"><h3>DragonPulse Ryujin</h3><p>Le fond et la barre, un seul programme, une seule fenêtre de réglages, une seule mise à jour.</p><a class="bouton" href="https://github.com/Astarh0t/dragonpulse-ryujin/releases/latest/download/DragonPulseRyujin.exe">Télécharger Ryujin</a></div>
+    <div class="moitie" style="--i:url(images/encre-ronin.webp)"><h3>DragonPulse</h3><p>Le fond d’écran vivant, seul.</p><a class="bouton" href="https://astarh0t.github.io/dragonpulse-app/">Voir DragonPulse</a></div>
+    <div class="moitie" style="--i:url(images/dragon-orage.webp)"><h3>DragonPulse Barre</h3><p>La barre des tâches, seule.</p><a class="bouton" href="https://astarh0t.github.io/dragonpulse-barre/">Voir la barre</a></div>
+  </div>
+  <p class="ensemble">Vous avez déjà l’un des deux ? Ouvrez Ryujin : il retrouve vos thèmes et vos réglages.</p>
+</div></section>
+
+<section class="bas" id="installer" data-habit="coeur-ia">
+  <div><h2>Prêt en une minute</h2>
+    <ol class="etapes">
+      <li><div><b>Téléchargez</b>Un fichier, <code>DragonPulseRyujin.exe</code>, à ranger où vous voulez.</div></li>
+      <li><div><b>Double-cliquez</b>Les réglages s’ouvrent. Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur « Informations complémentaires », puis « Exécuter quand même » : le logiciel est encore récent.</div></li>
+      <li><div><b>Choisissez votre fond</b>Puis, dans l’onglet Barre, « Ajoutée » ou « Remplace ».</div></li>
+      <li><div><b>Enregistrez</b>Votre bureau est vivant. Le dragon de la barre, ou l’icône près de l’horloge, rouvre les réglages.</div></li>
+    </ol></div>
+  <div><h2>Questions fréquentes</h2>
+    <div class="questions">
+      <details><summary>Comment se met-il à jour ?</summary><p>Quand une nouvelle version existe, les réglages affichent « Mettre à jour ». Un clic suffit : il la télécharge, la vérifie et redémarre, fond et barre ensemble, sans toucher à vos thèmes ni à vos réglages. Si elle ne démarre pas sur votre PC, l’ancienne revient toute seule.</p></details>
+      <details><summary>J’utilise déjà DragonPulse ou DragonPulse Barre</summary><p>Ouvrez Ryujin : il prend la place du fond en marche et garde vos thèmes et vos réglages. Si DragonPulse Barre se lançait avec Windows, décochez-le d’abord dans ses réglages. Gardez l’option « Lancer avec Windows » cochée dans Ryujin et enregistrez : c’est lui qui démarrera la prochaine fois.</p></details>
+      <details><summary>Puis-je garder la barre de Windows ?</summary><p>Oui. « Éteinte » ne montre que celle de Windows, « Ajoutée » montre les deux.</p></details>
+      <details><summary>Ralentit-il mes jeux ?</summary><p>Le fond s’arrête dès qu’un jeu ou une fenêtre couvre le bureau. Avec plusieurs écrans, ceux qui restent visibles ralentissent pendant le jeu.</p></details>
+      <details><summary>Se lance-t-il avec Windows ?</summary><p>Seulement si vous activez l’option dans les réglages.</p></details>
+      <details><summary>Envoie-t-il mes données ?</summary><p>Non. Les mesures restent sur votre PC. Il se connecte pour vérifier s’il existe une nouvelle version quand les réglages sont ouverts, et pour afficher la galerie de thèmes. <a href="confidentialite.html">Tout est expliqué ici</a>.</p></details>
+      <details><summary>Dans quelles langues ?</summary><p>Français, anglais et espagnol. Il suit la langue de Windows.</p></details>
+      <details><summary>Comment l’enlever ?</summary><p>Dans les réglages, « Tout arrêter » : Windows retrouve sa barre. Clic droit sur l’icône près de l’horloge, « Quitter ». Supprimez ensuite <code>DragonPulseRyujin.exe</code> et les dossiers <code>%LOCALAPPDATA%\DragonPulse</code> et <code>%LOCALAPPDATA%\DragonPulse Barre</code>.</p></details>
+    </div></div>
+</section>
+
+<section class="legende" id="ryujin" data-habit="cachee">
+  <video autoplay muted loop playsinline preload="none" poster="images/dragon-orage.webp" aria-hidden="true"><source src="videos/fond-dragon-orage.mp4" type="video/mp4"></video>
+  <div><h2><span lang="ja">龍神</span>Ryujin</h2>
+    <p>Dans la tradition japonaise, Ryūjin est le dieu dragon de la mer. Au fond des eaux, dans son palais de corail, il garde deux joyaux : l’un fait monter la marée, l’autre la fait redescendre. À eux deux, ils tiennent tout l’océan.</p>
+    <p>Ce logiciel porte son nom : deux joyaux, le fond d’écran et la barre, et tout votre bureau suit le même mouvement.</p>
+    <p class="sceau">Une création ASTARHOT. Chaque logiciel porte le nom d’une légende.</p>
+    <a class="bouton" href="https://github.com/Astarh0t/dragonpulse-ryujin/releases/latest/download/DragonPulseRyujin.exe">Télécharger DragonPulse Ryujin</a></div>
+</section>
+</main>
+<footer><span>DragonPulse Ryujin by <b>ASTARHOT</b><span id="compte"></span></span><span><a href="https://astarh0t.github.io/dragonpulse-app/">DragonPulse</a> &nbsp; <a href="https://astarh0t.github.io/dragonpulse-barre/">DragonPulse Barre</a> &nbsp; <a href="confidentialite.html">Confidentialité</a> &nbsp; <a href="LICENCE.txt">Conditions d’utilisation</a></span><span>Windows, Microsoft Edge, Paint et Microsoft Store sont des marques de Microsoft, Fences de Stardock. PecoFence appartient à son auteur. Logiciel indépendant, sans lien avec eux.</span></footer>
+<dialog id="grand"><button aria-label="Fermer">✕</button><img alt=""></dialog>
+
+<script src="barre.js"></script>
+<script>
+// téléchargements comptés par GitHub ; rien ne s'affiche s'il ne répond pas
+fetch('https://api.github.com/repos/Astarh0t/dragonpulse-ryujin/releases').then((r) => r.json()).then((v) => {
+  const n = v.flatMap((x) => x.assets).filter((a) => a.name === 'DragonPulseRyujin.exe').reduce((t, a) => t + a.download_count, 0);
+  if (n > 9) document.getElementById('compte').textContent = `, ${n.toLocaleString('fr')} téléchargements`;
+}).catch(() => {});
+const $ = (s) => document.querySelector(s), corps = document.body;
+const VERRES = {
+  'verre-glace': 'radial-gradient(50% 120% at 14% 115%, #e9f7ff, transparent 70%), radial-gradient(60% 130% at 52% -30%, #1f8fd0, transparent 70%), radial-gradient(45% 110% at 86% 110%, #7fd2f2, transparent 68%), linear-gradient(100deg, #052338, #0d5c8d 60%, #063050)',
+  'verre-clair': 'radial-gradient(50% 110% at 24% 0%, #ff9d6c, transparent 70%), radial-gradient(60% 130% at 60% 120%, #ff5f8f, transparent 70%), radial-gradient(45% 110% at 92% 10%, #5a7dff, transparent 70%), linear-gradient(100deg, #ffb26b, #c04a9b 55%, #3148c8)',
+  'verre-sombre': 'radial-gradient(45% 110% at 10% 110%, #ffcf5a, transparent 68%), radial-gradient(60% 130% at 55% 20%, #ff6a2b, transparent 70%), radial-gradient(45% 110% at 90% 120%, #8c1f3f, transparent 70%), linear-gradient(100deg, #e0862f, #b8361f 58%, #3c0f25)',
+  'verre-aurore': 'radial-gradient(50% 100% at 20% 10%, #22d3a6, transparent 70%), radial-gradient(60% 110% at 58% 110%, #8f5bff, transparent 70%), radial-gradient(45% 110% at 88% 0%, #2de0c0, transparent 70%), linear-gradient(100deg, #04261f, #1b1a57 55%, #0b3a3a)'};
+const fondDe = (id) => VERRES[id] ?? `url(images/${id}.webp)`, calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const etat = {habit: 'coeur-ia', place: 'bas', deux: false, montre: 'choix', pliees: [false, false]};
+let barres = [];
+
+/* la barre de la page, en une ou deux parties */
+const etroit = () => innerWidth < 736;
+function pose() {
+  const b = etat.place, vert = b === 'gauche' || b === 'droite', el = $('#barres'), petit = etroit(); el.textContent = ''; corps.classList.toggle('cotes', vert);
+  // sur téléphone, les deux moitiés ne tiennent pas côte à côte : la barre se sépare toujours
+  const autre = {bas: 'haut', haut: 'bas', gauche: 'haut', droite: 'haut'}[b], liste = etat.deux ? [[b, 'raccourcis'], [autre, 'infos']] : [[b, petit ? 'raccourcis' : 'tout']];
+  barres = liste.map(([bord, part], n) => {
+    const c = document.createElement('canvas'), v = bord === 'gauche' || bord === 'droite', t = petit ? 30 : v ? Math.min(44, innerHeight / 21) : Math.min(46, innerWidth / 27); c.className = bord;
+    Object.assign(c.style, v ? {width: '290px', height: innerHeight + 'px'} : {width: document.documentElement.clientWidth + 'px', height: '150px'}); el.append(c);
+    const barre = new Barre(c, {habit: habitVu(), bord, part, taille: t, opacite: .93, champ: !petit, marge: petit ? 5 : 8, zoom: petit ? .35 : .55}); barre.pliee = etat.pliees[n]; barre.plie = +barre.pliee; return barre;
+  });
+}
+const habitVu = () => etat.montre === 'choix' || etat.montre === 'cachee' ? etat.habit : etat.montre;
+const habille = () => barres.forEach((b) => b.o.habit !== habitVu() && b.habille(habitVu()));
+
+/* accueil : fond et boutons */
+function fond(id) {
+  const F = $('#fonds'); let v = F.querySelector(`[data-id="${id}"]`);
+  if (!v) { if (VERRES[id]) { v = document.createElement('div'); v.style.background = VERRES[id]; } else { v = document.createElement('video'); Object.assign(v, {muted: true, loop: true, playsInline: true, poster: `images/${id}.webp`, src: `videos/fond-${id}.mp4`}); } v.dataset.id = id; F.append(v); v.offsetWidth; }
+  [...F.children].forEach((x) => { const oui = x === v; x.classList.toggle('vu', oui); if (x.play) oui && !calme ? x.play().catch(() => {}) : x.pause(); });
+}
+function choisit(id) { etat.habit = id; if (etat.montre !== 'cachee') etat.montre = 'choix'; $('#nom').textContent = HABITS[id].nom; document.querySelectorAll('#habits button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === id)); if (!VERRES[id]) { fond(id); $('#panneaux').innerHTML = PANNEAUX.map((g) => `<img src="fenetres/${id}-${g}.webp" alt="">`).join(''); } habille(); }
+const PANNEAUX = ['horloge', 'processeur', 'carte_graphique'];
+Object.entries(HABITS).filter(([id]) => !VERRES[id]).forEach(([id, h]) => { const b = document.createElement('button'); b.dataset.v = id; b.title = h.nom; b.setAttribute('aria-label', h.nom); b.style.setProperty('--i', fondDe(id)); b.onclick = () => choisit(id); $('#habits').append(b); });
+const marque = () => { document.querySelectorAll('#places button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === etat.place)); document.querySelectorAll('#parts button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.v === 'deux') === etat.deux)); };
+document.querySelectorAll('#places button').forEach((b) => b.onclick = () => { etat.place = b.dataset.v; marque(); pose(); });
+document.querySelectorAll('#parts button').forEach((b) => b.onclick = () => { etat.deux = b.dataset.v === 'deux'; marque(); pose(); });
+$('#essai-deux').onclick = () => { etat.deux = !etat.deux; etat.place = etat.deux && !etroit() ? 'droite' : 'bas'; $('#essai-deux').textContent = etat.deux ? 'Revenir à une seule' : 'Essayer en deux'; marque(); pose(); };
+
+/* vignettes : la même barre, en petit */
+const vignettes = [];
+function vignette(id, ou) {
+  const b = document.createElement('button'), c = document.createElement('canvas'); b.className = 'tuile'; b.style.setProperty('--i', 'none'); b.style.background = VERRES[id] ?? `#000 url(images/${id}.webp) 50% 24% / cover`; b.innerHTML = `<b>${HABITS[id].nom}</b>`; b.append(c); ou.append(b);
+  const taille = () => c.clientWidth / (etroit() ? 13.5 : 27), v = new Barre(c, {habit: id, taille: taille(), marge: 6, part: etroit() ? 'raccourcis' : 'tout'}); vignettes.push([v, taille]);
+  b.onpointermove = (e) => { const r = c.getBoundingClientRect(); v.bouge(e.clientX - r.left, e.clientY - r.top); }; b.onpointerleave = () => v.bouge(null);
+  b.onclick = () => { choisit(id); etat.montre = 'choix'; habille(); };
+}
+Object.keys(VERRES).forEach((id) => vignette(id, $('#verres')));
+
+/* souris sur la barre de la page */
+const vise = (e) => { let x = null; if (corps.classList.contains('cachee')) return x; for (const b of barres) { const r = b.toile.getBoundingClientRect(); x = b.bouge(e.clientX - r.left, e.clientY - r.top) ?? x; } return x; };
+addEventListener('pointermove', (e) => { corps.style.cursor = vise(e) ? 'pointer' : ''; }, {passive: true});
+document.documentElement.addEventListener('pointerleave', () => barres.forEach((b) => b.bouge(null)));
+addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') setTimeout(() => barres.forEach((b) => b.bouge(null)), 1100); });
+addEventListener('click', (e) => {
+  if (!e.detail || corps.classList.contains('cachee')) return; const x = vise(e); if (!x) return; e.preventDefault(); e.stopPropagation();
+  if (x.g === 'pli') { const b = barres.find((b) => b.sur) ?? barres.find((b) => b.dedans); const part = barres.indexOf(b); b.replie(); etat.pliees[part] = b.pliee; return; }
+  if (x.g === 'app' || x.g === 'dem') barres.forEach((b) => b.lance(x.nom)); if (x.g === 'dem' || x.g === 'reg') scrollTo({top: 0});
+}, true);
+
+/* chaque partie de la page a son habit ; pendant le film, la barre se retire */
+const vues = [...document.querySelectorAll('[data-habit]')];
+const suit = () => { const y = innerHeight * .6, s = vues.findLast((v) => v.getBoundingClientRect().top <= y) ?? vues[0], h = s.dataset.habit; if (suit.de === s) return; suit.de = s; etat.montre = h; corps.classList.toggle('cachee', h === 'cachee'); if (h === 'cachee') barres.forEach((b) => b.bouge(null)); habille(); };
+addEventListener('scroll', suit, {passive: true});
+let attente; addEventListener('resize', () => { clearTimeout(attente); attente = setTimeout(() => { pose(); vignettes.forEach(([v, t]) => { v.o.taille = t(); v.o.part = etroit() ? 'raccourcis' : 'tout'; v.peint(); }); }, 120); });
+setInterval(() => { if (!document.hidden) barres.forEach((b) => b.boucle || b.peint()); }, 1000);
+
+/* film : il démarre à l'écran, sans le son */
+const film = $('#film'), son = $('#son');
+new IntersectionObserver(([e]) => { if (e.isIntersecting && !calme) film.play().catch(() => {}); else if (!e.isIntersecting) film.pause(); }, {threshold: .35}).observe(film);
+son.onclick = () => { film.muted = false; film.volume = 1; film.currentTime = 0; film.controls = true; film.play(); son.remove(); };
+
+marque(); pose(); choisit('coeur-ia'); suit();
+// la police de la barre arrive après le premier dessin
+Promise.all([400, 600].map((g) => document.fonts.load(`${g} 16px "Chakra Petch"`))).then(() => [...barres, ...vignettes.map((v) => v[0])].forEach((b) => b.h && b.peint())).catch(() => {});
+
+(() => {
+/* ---- essai interactif : coordonnées d'un écran 2560 × 1600, comme dans le logiciel */
+const NOMS = {horloge: "Horloge", processeur: "Processeur", carte_graphique: "Carte graphique", memoire: "Mémoire", temperatures: "Températures", reseau: "Réseau", disques: "Disques", systeme: "Système", moteur: "Consommation du fond"};
+const TAILLES = {horloge: [560,290], processeur: [560,470], carte_graphique: [560,400], memoire: [560,270], temperatures: [560,400], reseau: [560,400], disques: [560,300], systeme: [560,220], moteur: [800,330]};
+const QUATRE = {"coeur-ia": "Cœur d’IA", "encre-ronin": "Encre du rônin", "system-compromised": "System Compromised", "dragon-orage": "Dragon d’orage"};
+const bureau = $("#bureau"), fond = bureau.querySelector("video");
+let theme = "coeur-ia";
+const F = {};
+for (const g in NOMS) {
+  const el = document.createElement("div"); el.className = "fen"; el.innerHTML = `<img alt="Fenêtre ${NOMS[g]}" draggable="false"><i></i>`; bureau.append(el);
+  F[g] = {g, el, x: 60, y: 80, k: 560 / TAILLES[g][0], on: ["horloge","processeur","reseau","carte_graphique","memoire","temperatures"].includes(g)};
+  const b = document.createElement("button"); b.textContent = NOMS[g]; b.onclick = () => { F[g].on = !F[g].on; if (F[g].on) libre(F[g]); pose(); }; $("#bascules").append(b); F[g].b = b;
+}
+const l = f => TAILLES[f.g][0] * f.k, h = f => TAILLES[f.g][1] * f.k;
+function pose() {
+  for (const g in F) { const f = F[g], m = 12 * f.k, p = v => v / 25.6 + "%";
+    f.el.hidden = !f.on; f.b.setAttribute("aria-pressed", f.on);
+    f.el.style.left = p(f.x - m); f.el.style.top = (f.y - m) / 16 + "%"; f.el.style.width = p(l(f) + 2 * m); }
+}
+function habille() { for (const g in F) F[g].el.firstChild.src = `fenetres/${theme}-${g}.webp`; }
+function range(cote) {
+  const vis = Object.values(F).filter(f => f.on), X = {gauche: [60, 646], droite: [1940, 1354], deux: [60, 1940, 646, 1354]}[cote];
+  vis.forEach(f => f.k = 560 / TAILLES[f.g][0]);
+  const total = vis.reduce((s, f) => s + h(f) + 26, 0), max = cote === "deux" ? Math.max(total / 2 + 60, 620) : 1460;
+  let c = 0, y = 80;
+  for (const f of vis) { if (y > 80 && (y + h(f) > 1400 || (c === 0 && y + h(f) / 2 - 80 > max && cote === "deux"))) { c = Math.min(c + 1, X.length - 1); y = 80; } f.x = X[c]; f.y = y; y += h(f) + 26; }
+  pose();
+}
+/* première place libre pour une fenêtre qu'on allume */
+function libre(f) {
+  const autres = Object.values(F).filter(o => o.on && o !== f);
+  for (const x of [60, 1940, 646, 1354]) for (let y = 80; y + h(f) <= 1400; y += 30)
+    if (autres.every(o => x + l(f) + 20 < o.x || o.x + l(o) + 20 < x || y + h(f) + 20 < o.y || o.y + h(o) + 20 < y)) { f.x = x; f.y = y; return; }
+}
+$("#ranger").onclick = e => { const r = e.target.dataset.r; if (r) range(r); };
+for (const t in QUATRE) { const b = document.createElement("button"); b.setAttribute("aria-pressed", t === theme); b.setAttribute("aria-label", QUATRE[t]); b.title = QUATRE[t]; b.innerHTML = `<img src="images/${t}-petit.webp" alt="">`;
+  b.onclick = () => { theme = t; [...$("#choix").children].forEach(c => c.setAttribute("aria-pressed", c === b)); fond.poster = `images/${t}.webp`; fond.src = `videos/fond-${t}.mp4`; if (!calme) fond.play().catch(() => {}); habille(); barreB.habille(t).then(tailleB); }; $("#choix").append(b); }
+const barreB = new Barre($("#barreb"), {habit: theme, taille: 20, marge: 3}), tailleB = () => { barreB.o.taille = $("#barreb").clientWidth / 37; barreB.peint(); };
+addEventListener("resize", () => setTimeout(tailleB, 130)); barreB.pret.then(tailleB); document.fonts.ready.then(tailleB);
+const reperes = [];
+const repere = (v, p) => { const d = document.createElement("div"); d.className = "repere"; d.style.cssText = v ? `left:${p / 25.6}%;top:0;bottom:0;width:1.5px` : `top:${p / 16}%;left:0;right:0;height:1.5px`; bureau.append(d); reperes.push(d); };
+const colle = (bords, cibles) => { let m = null; for (const b of bords) for (const c of cibles) { const d = c - b; if (Math.abs(d) < 18 && (!m || Math.abs(d) < Math.abs(m.d))) m = {d, c}; } return m; };
+for (const g in F) {
+  const f = F[g]; let d = null;
+  f.el.onpointerdown = e => { d = {x: e.clientX, y: e.clientY, fx: f.x, fy: f.y, fk: f.k, taille: e.target.tagName === "I"}; f.el.setPointerCapture(e.pointerId); f.el.classList.add("tenue"); };
+  f.el.onpointermove = e => { if (!d) return;
+    const s = 2560 / bureau.clientWidth, dx = (e.clientX - d.x) * s, dy = (e.clientY - d.y) * s;
+    reperes.splice(0).forEach(r => r.remove());
+    const o = Object.values(F).filter(a => a.on && a !== f), vx = [60, 1280, 2500, ...o.flatMap(a => [a.x, a.x + l(a)])], vy = [80, 800, 1520, ...o.flatMap(a => [a.y, a.y + h(a)])];
+    if (d.taille) { f.k = Math.max(320, Math.min(2560 - f.x, TAILLES[g][0] * d.fk + dx)) / TAILLES[g][0]; const m = colle([f.x + l(f)], vx); if (m) { f.k = (m.c - f.x) / TAILLES[g][0]; repere(1, m.c); } }
+    else { f.x = Math.max(0, Math.min(2560 - l(f), d.fx + dx)); f.y = Math.max(0, Math.min(1600 - h(f), d.fy + dy));
+      const mx = colle([f.x, f.x + l(f) / 2, f.x + l(f)], vx), my = colle([f.y, f.y + h(f) / 2, f.y + h(f)], vy);
+      if (mx) { f.x += mx.d; repere(1, mx.c); } if (my) { f.y += my.d; repere(0, my.c); } }
+    pose(); };
+  f.el.onpointerup = f.el.onpointercancel = () => { d = null; f.el.classList.remove("tenue"); reperes.splice(0).forEach(r => r.remove()); };
+}
+habille(); range("deux");
+
+/* ---- deux écrans réglés à part : mêmes images que ci-dessus */
+const HALOS = {"coeur-ia": "rgba(63,224,232,.4)", "encre-ronin": "rgba(214,48,48,.42)", "system-compromised": "rgba(60,220,110,.34)", "dragon-orage": "rgba(70,170,215,.42)"};
+const POSTES = [
+  {nom: "Écran 1", quoi: "votre portable", genre: "portable", H: 1600, theme: "encre-ronin", on: ["horloge", "memoire"]},
+  {nom: "Écran 2", quoi: "votre écran externe", genre: "externe", H: 1440, theme: "coeur-ia", on: ["horloge", "processeur", "carte_graphique", "temperatures"]},
+];
+const SIX = ["horloge", "processeur", "carte_graphique", "memoire", "temperatures", "reseau"];
+for (const p of POSTES) {
+  const d = document.createElement("div"); d.className = "poste";
+  d.innerHTML = `<div class="appareil ${p.genre}"><div class="dalle2" style="aspect-ratio:2560/${p.H}"><video muted loop playsinline preload="none" aria-hidden="true"></video></div></div>
+    <div class="regle"><div><h3>${p.nom}<small>${p.quoi}</small></h3><button class="marche" aria-pressed="true">Animer</button></div><div class="choixt"></div><div class="puces"></div></div>`;
+  $("#duo").append(d);
+  const dalle = d.querySelector(".dalle2"), v = d.querySelector("video"), regle = d.querySelector(".regle"), marche = d.querySelector(".marche"), images = {};
+  const maj = () => {
+    const vis = SIX.filter(g => p.on.includes(g)), dragon = p.theme === "dragon-orage", y = [70, 70];
+    /* le dragon occupe la gauche : une seule colonne à droite, réduite si elle est longue */
+    const k = dragon ? Math.min(1, (p.H - 110) / vis.reduce((s, g) => s + TAILLES[g][1] + 26, 0)) : 1, X = dragon ? [2500 - 560 * k] : [60, 1940];
+    for (const g of SIX) {
+      const i = images[g], on = vis.includes(g), ht = TAILLES[g][1] * k;
+      i.classList.toggle("non", !on); i.src = `fenetres/${p.theme}-${g}.webp`;
+      if (!on) continue;
+      const c = dragon || y[0] <= y[1] ? 0 : 1;
+      i.style.width = 584 * k / 25.6 + "%"; i.style.left = (X[c] - 12 * k) / 25.6 + "%"; i.style.top = (y[c] - 12 * k) / p.H * 100 + "%"; y[c] += ht + 26 * k;
+    }
+    d.querySelectorAll(".choixt button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === p.theme));
+    d.querySelectorAll(".puces button").forEach(b => b.setAttribute("aria-pressed", p.on.includes(b.dataset.g)));
+    dalle.style.setProperty("--halo", p.repos ? "transparent" : HALOS[p.theme]);
+    dalle.classList.toggle("repos", !!p.repos); regle.classList.toggle("eteint", !!p.repos); marche.setAttribute("aria-pressed", !p.repos);
+  };
+  const film2 = () => { v.poster = `images/${p.theme}.webp`; v.src = `videos/fond-${p.theme}.mp4`; if (!calme && v.dataset.vu) v.play().catch(() => {}); };
+  for (const g of SIX) { const i = images[g] = document.createElement("img"); i.className = "p"; i.alt = ""; i.style.width = 584 / 25.6 + "%"; dalle.append(i);
+    const b = document.createElement("button"); b.textContent = NOMS[g]; b.dataset.g = g; b.onclick = () => { p.on = p.on.includes(g) ? p.on.filter(x => x !== g) : [...p.on, g]; p.repos = false; maj(); }; d.querySelector(".puces").append(b); }
+  for (const t in QUATRE) { const b = document.createElement("button"); b.dataset.t = t; b.title = QUATRE[t]; b.setAttribute("aria-label", `${QUATRE[t]} sur l’${p.nom.toLowerCase()}`); b.innerHTML = `<img src="images/${t}-petit.webp" alt="" loading="lazy">`;
+    b.onclick = () => { p.theme = t; p.repos = false; maj(); film2(); }; d.querySelector(".choixt").append(b); }
+  marche.onclick = () => { p.repos = !p.repos; maj(); };
+  maj(); film2();
+  new IntersectionObserver(([e]) => { v.dataset.vu = e.isIntersecting ? 1 : ""; if (e.isIntersecting && !calme) v.play().catch(() => {}); else v.pause(); }, {rootMargin: "200px"}).observe(dalle);
+}
+
+const aa = $("#avantapres"); aa.querySelector("input").oninput = e => aa.style.setProperty("--c", e.target.value + "%"); aa.style.setProperty("--c", "58%");
+
+/* ---- galerie */
+const pleine = (id) => ["coeur-ia", "encre-ronin", "dragon-orage", "system-compromised"].includes(id) ? id + "-infos" : id;
+const G = [["encre-ronin", "Encre du rônin", 1], ["neon-district", "Neon District"], ["abysses", "Abysses"], ["dragon-orage", "Dragon d’orage"], ["forge-volcan", "Forge du volcan"], ["supercar-minuit", "Supercar de minuit"], ["foret-enchantee", "Forêt enchantée"], ["nuit-cerisiers", "Nuit des cerisiers", 1], ["system-compromised", "System Compromised"], ["cockpit-stellaire", "Cockpit stellaire"], ["melee-nocturne", "Mêlée nocturne"], ["soleil-retro", "Soleil rétro 80"], ["coeur-ia", "Cœur d’IA", 1], ["ruelle-tokyo", "Ruelle de Tokyo"], ["garage-moto", "Garage de minuit"], ["drift-nocturne", "Drift nocturne"], ["genou-a-terre", "Genou à terre"], ["frappe-de-feu", "Frappe de feu"], ["soir-de-neige", "Soir de neige"]];
+const dlg = $("#grand");
+G.forEach(([id, nom, grand]) => { const b = document.createElement("button"); if (grand) b.className = "g"; b.innerHTML = `<img src="images/${grand ? pleine(id) : id + "-petit"}.webp" alt="Thème ${nom}" loading="lazy" width="${grand ? 2560 : 960}" height="${grand ? 1600 : 600}"><span>${nom}</span>`;
+  b.onclick = () => { const i = dlg.querySelector("img"); i.src = `images/${pleine(id)}.webp`; i.alt = "Thème " + nom; dlg.showModal(); }; $("#galerie").append(b); });
+dlg.onclick = () => dlg.close();
+})();
+
+/* les vidéos ne tournent que lorsqu'on les voit */
+const vueVideo = new IntersectionObserver((es) => es.forEach(({target: v, isIntersecting: o}) => { if (o && !calme) v.play().catch(() => {}); else v.pause(); }), {rootMargin: '200px'});
+document.querySelectorAll('video[autoplay]').forEach((v) => { if (calme) v.removeAttribute('autoplay'); vueVideo.observe(v); });
+new IntersectionObserver(([e]) => { const v = $('#fonds .vu'); if (v?.play) e.isIntersecting && !calme ? v.play().catch(() => {}) : v.pause(); }).observe($('.accueil'));
+/* les deux onglets des réglages */
+const onglets = ['fond', 'barre'];
+onglets.forEach((n) => { const b = $('#o-' + n); b.onclick = () => onglets.forEach((m) => { $('#vue-' + m).hidden = m !== n; $('#o-' + m).setAttribute('aria-selected', m === n); }); b.onkeydown = (e) => { if (e.key.startsWith('Arrow')) { const o = $('#o-' + onglets[+(n === 'fond')]); o.focus(); o.click(); } }; });
+</script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+# Kit pour IA : créer un fond pour « DragonPulse »
+
+Tu vas créer un fond d'écran animé pour le logiciel Windows « DragonPulse ». Le logiciel affiche une image en fond d'écran, y ajoute des jauges en temps réel (processeur, carte graphique, mémoire) et exécute tes effets sur la puce graphique, en ne redessinant que les zones qui bougent. Ton travail : l'image, le fichier `fond.ini` et le fichier `effets.hlsl`. Tout le reste (jauges, valeurs, pauses, économie d'énergie) est géré par le logiciel.
+
+Le même thème sert à deux choses : le **fond** et ses fenêtres d'informations, et **DragonPulse Barre** (la barre des tâches animée du logiciel, facultative, qui prend toute seule les couleurs et le cadre du thème). Tu n'as rien de plus à livrer pour la barre : une section `[style]` et un `cadre.png` soignés habillent les deux.
+
+L'idée de l'utilisateur est donnée à la fin de ce message (ou dans son message suivant).
+
+## Étape 1 : NE CRÉE RIEN TOUT DE SUITE, pose d'abord tes questions
+
+Un thème réussi est **riche et cohérent jusqu'au moindre détail** : une image spectaculaire, des animations bien visibles, et surtout des **fenêtres habillées aux couleurs du thème** (un vrai cadre dessiné, pas un simple rectangle). Un fond fait « vite fait » déçoit. Avant de produire quoi que ce soit, pose à l'utilisateur les questions ci-dessous **en un seul message**, numérotées. Pour chacune, propose **3 ou 4 idées concrètes et originales tirées de son thème** (il peut répondre juste « 2 », « mélange 1 et 3 », ou « choisis pour moi »).
+
+1. **L'image** : la scène (lieu, moment, cadrage), l'ambiance (épique, sombre, rétro, réaliste, dessin…), les couleurs dominantes. Propose des scènes précises, pas « un fond sur le thème ».
+2. **Ce qui bouge** : quels éléments de l'image s'animent (lumières, feu, eau, éclairs, foule, drapeaux, fumée, néons, reflets…) et à quel point (discret, vivant, spectaculaire). Chaque idée doit correspondre à un élément réellement présent dans l'image.
+3. **Les jauges rondes** (processeur, carte graphique, mémoire) : à garder ou non, et leur allure (médaillon, blason, ballon, cadran…), leur place dans l'image.
+4. **Le tableau de bord** (fenêtres d'informations : heure, processeur, températures, réseau…) : lesquelles, **de quel côté de l'écran** (à gauche, à droite, ou des deux côtés avec le sujet au centre : demande-le toujours, car l'image se compose autour), et surtout **leur cadre** : propose des cadres dessinés propres au thème. Exemples de niveau attendu : thème nature → branches et feuilles entrelacées ; rugby → poteaux en H aux coins, filets de pelouse, écussons ou motifs des grandes nations ; pirates → bois cloué et cordages ; spatial → coque métallique et rivets ; médiéval → pierre gravée ou parchemin. Demande aussi la **police** (moderne, étroite, élégante, manuscrite, ronde), les couleurs, et l'allure des **graphiques** : petits carrés (technologique), formes lisses et fluides, ou formes lisses avec la mémoire en eau qui ondule.
+5. **Le contour des groupes d'icônes** (si l'utilisateur range ses icônes avec Stardock Fences ou PecoFence) : néon qui tourne, lueur qui respire, trait fixe, ou rien ; quelles couleurs. Ces couleurs servent aussi à **DragonPulse Barre** : demande s'il l'utilise, et où elle est posée (en bas, en haut, à gauche ou à droite), pour garder ce bord de l'image simple.
+6. **Détails personnels** : un texte, un nom, une équipe, une date, un élément à mettre en avant ou à éviter.
+
+Attends ses réponses. Ensuite seulement, résume en 5 lignes ce que tu vas faire, puis crée tout. Si l'utilisateur écrit dès le départ « fais tout toi-même » ou « surprends-moi », ne pose pas de questions mais vise le **niveau le plus riche** : cadre en image `cadre.png`, animations sur plusieurs éléments, couleurs accordées partout.
+
+**Exigences de qualité, toujours :**
+- Les fenêtres ont un **cadre en image** (`cadre.png`, voir la section `[style]`) dessiné pour le thème, sauf si l'utilisateur veut un style épuré.
+- Au moins **3 éléments différents** de l'image sont animés, visibles même PC au repos.
+- Les couleurs des jauges, des fenêtres, du texte et du contour des Fences sont **tirées de l'image**.
+- Les droits : pas de logo officiel ni de marque déposée copiés tels quels ; inspire-toi des couleurs, symboles et motifs (fougère stylisée, coq stylisé, rose, couleurs nationales…).
+
+## Ce que tu dois livrer
+
+1. **L'image** : paysage, de préférence **2560 × 1600** (16:10), JPEG ou PNG.
+2. **`fond.ini`** : décrit l'image, place les jauges et habille les fenêtres (format ci-dessous).
+3. **`effets.hlsl`** : les animations (format ci-dessous).
+4. **`cadre.png`** : le cadre dessiné des fenêtres (voir `[style]`), et une texture si tu en utilises une.
+
+Si tu peux créer des fichiers, livre **un seul fichier `.zip`** qui contient tous les fichiers, à plat (sans sous-dossier). Sinon, donne `fond.ini` et `effets.hlsl` dans deux blocs de code séparés : l'utilisateur les enregistrera sous ces noms et les sélectionnera avec l'image.
+
+Si l'image vient d'ailleurs (l'utilisateur te la montre), regarde-la attentivement : les positions des jauges et des effets doivent correspondre à ce qu'elle contient.
+
+## Règles pour l'image
+
+- Fond sombre (noir, bleu nuit) : les zones sombres et immobiles ne coûtent rien.
+- Des **touches** de lumière vive (néons, lueurs, braises, cristaux) : ce sont elles qu'on anime. Pas plus de 25 % de l'image.
+- Trois emplacements calmes et sombres, de préférence circulaires (cadran vide, anneau, halo), pour les jauges, avec de la place au-dessus de chacun pour les valeurs.
+- **La place des fenêtres se décide avant de dessiner.** Laisse sombre, calme et presque vide le côté choisi par l'utilisateur, et place le sujet ailleurs : fenêtres à droite → sujet dans les 60 % de gauche ; à gauche → sujet dans les 60 % de droite ; des deux côtés → sujet au centre, entre 27 % et 73 % de la largeur, avec une bande sombre de chaque côté. Place ensuite les `[widget]` dans ces bandes (des deux côtés : largeur 600 environ, `x` = 50 à gauche et 1910 à droite, pour une image de 2560).
+- Le bas de l'image reste simple (la barre des tâches le recouvre) : rien d'important dans les 140 derniers pixels d'une image de 2560 × 1600. Si l'utilisateur pose DragonPulse Barre sur un autre bord, laisse la même marge de ce côté. Pas de texte, pas de logo.
+
+## `fond.ini`
+
+Texte UTF-8. Les commentaires commencent par `;`. Ceux des exemples sont là pour toi : **dans le fichier livré, n'écris aucun commentaire à la fin d'une ligne** (les anciennes versions du logiciel refusent alors le thème). Les blocs `[widget]` viennent toujours après les `[panneau]`, et une clé qui n'est pas décrite ici fait refuser le thème. **Toutes les positions sont en pixels de l'image livrée** (0, 0 = coin en haut à gauche).
+L'image est affichée en plein écran, centrée et recadrée si les proportions de l'écran diffèrent : garde les éléments importants loin des bords.
+
+```ini
+[fond]
+titre = Nom du fond
+auteur = Pseudo             ; facultatif : le nom que l'utilisateur veut voir affiché ; retire la ligne s'il n'en donne pas
+image = fond.jpg            ; le nom exact du fichier image
+occultation = non           ; oui : les parties claires de l'image passent devant les jauges
+intensite = 100             ; force des effets, 0 à 200 (reglages.x vaut 1,0 à 100)
+etoiles = 30                ; petits points scintillants répartis au hasard, 0 à 200
+jauges = oui                ; non : aucune jauge ronde (thème « tableau de bord » pur) ; l'utilisateur peut aussi les éteindre
+
+; un bloc [panneau] par jauge, 1 à 4 jauges
+[panneau]
+mesure = cpu                ; cpu, gpu ou ram ; FIXÉ par toi, l'utilisateur ne peut pas le changer : mets une mesure différente par jauge
+titre = PROCESSEUR          ; texte au-dessus de la valeur
+couleur1 = ff8a2b           ; couleur principale (hexadécimal)
+couleur2 = ffd58a           ; couleur claire (pointe de la jauge, graduations)
+cercle = 640, 800, 230      ; centre x, centre y, rayon de la jauge
+effet = 0                   ; numéro libre, lu dans effets.hlsl par p.c1.w (rarement utile : préfère PosImage, voir plus bas)
+; etiquette = x, y         ; à éviter : sans cette ligne, les valeurs se placent au centre du cercle (le plus joli)
+halo = 640, 800, 300, 255, 138, 43, 0.03, 0.12   ; lueur : x, y, rayon, rouge, vert, bleu (0-255), force au repos, force ajoutée à pleine charge ; 2 au maximum
+orbites = 10, 140, 270      ; facultatif : nombre de petits traits qui tournent autour du centre, rayon min, rayon max (max 60)
+particules = 4, 40          ; facultatif : braises qui montent ; débit au repos, débit ajouté à pleine charge (par seconde)
+zone = 400, 1100, 900, 1500, 1   ; zone d'où partent les braises : x1, y1, x2, y2, proportion (plusieurs lignes possibles)
+couleurs = ff5a1f, ff8a2b, ffc15a ; couleurs des braises
+```
+
+Le logiciel découpe l'image en zones : chaque pixel appartient à la jauge **la plus proche** (distance divisée par le rayon). Dans `effets.hlsl`, `p` est la jauge de la zone : sa charge `p.c2.w` (0 à 1) pilote les effets de cette zone. Pour choisir **quel effet** s'applique à un endroit, utilise la position dans l'image (`PosImage`), pas `p.c1.w` : la jauge la plus proche n'est pas toujours celle que tu crois.
+
+### Tableau de bord (facultatif) : blocs `[widget]`
+
+Après les blocs `[panneau]`, tu peux poser des **widgets** : des cadres « verre sombre » avec textes, barres et courbes, dessinés par le logiciel (pas dans l'image !). Laisse-leur des zones sombres et calmes dans l'image.
+
+```ini
+[widget]
+type = reseau               ; horloge | processeur | carte_graphique | memoire | temperatures | reseau | disques | systeme | moteur
+zone = 1900, 760, 620, 320  ; x, y, largeur, hauteur (pixels de l'image)
+couleur1 = 00f0ff           ; bordure, titre, courbe
+couleur2 = ff2bd6           ; accents
+titre = RÉSEAU              ; facultatif
+```
+
+| type | contenu | taille conseillée |
+|---|---|---|
+| horloge | heure, secondes, date | 620 × 260 |
+| processeur | charge, fréquence, température, chaque cœur, courbe | 600 × 450 |
+| carte_graphique | charge, température, ventilateur, puissance, mémoire vidéo, courbe | 620 × 420 |
+| memoire | utilisée / totale, barre, courbe | 600 × 230 |
+| temperatures | températures processeur et carte graphique (grand chiffre + barre 30-100 °C), ventilateur, puissance, bridage du processeur, deux courbes | 600 × 240 |
+| reseau | débit reçu et envoyé, liaison, total, courbes | 620 × 320 |
+| disques | place de chaque disque, lecture et écriture | 600 × 250 |
+| systeme | allumé depuis, processus, fils, batterie | 620 × 150 |
+| moteur | ce que consomme le fond lui-même | 620 × 240 |
+
+Garde les widgets loin du bas de l'écran (barre des tâches : environ 140 pixels d'une image de 2560 × 1600) et du coin haut-gauche (icônes du bureau). 8 widgets coûtent environ 1 % d'un cœur.
+
+**Ce que l'utilisateur règle lui-même** (ne le gère pas dans tes fichiers) :
+- Le tableau de bord s'allume ou s'éteint d'un interrupteur. Dans l'éditeur plein écran (« Choisir et placer les fenêtres »), il **affiche ou masque chaque widget** dans un volet à droite, le **déplace** et le **redimensionne** sur une grille aimantée (traits d'alignement), les **range d'un clic** à gauche, des deux côtés ou à droite (autour de ses cadres Fences ou PecoFence s'il en a), puis **Enregistrer** ou **Annuler**.
+- Si ton fond n'a **aucun** bloc `[widget]`, le logiciel lui fournit un tableau de base de 9 widgets (éteint par défaut) : tu n'es donc pas obligé d'en mettre. Si tu en mets, ce sont tes widgets, tes couleurs et tes positions qui servent de point de départ ; les types que tu n'as pas mis restent proposés à l'utilisateur, éteints.
+- Il déplace les cercles des jauges (glisser) et change leur taille (molette), mais **pas ce qu'ils mesurent**.
+- Il peut allumer les **contours des Fences** : un liseré lumineux autour des groupes d'icônes de Stardock Fences ou de PecoFence. Rien à prévoir dans l'image.
+- Avec plusieurs écrans, il choisit un thème et des fenêtres pour chacun.
+- Ses choix sont écrits dans `perso.ini` (`widgetN = x, y, largeur, hauteur, 1|0`, `jaugeN = x, y, rayon`, `jauges`, `widgets`, `contours`). Ne livre jamais de `perso.ini`.
+
+**Thème « tableau de bord »** : pour un fond entièrement fait de widgets (style cyberpunk, cockpit), mets `jauges = non` et place 6 à 9 widgets ; garde quand même au moins un bloc `[panneau]` (il sert aux couleurs et aux zones d'effets).
+
+### Habillage des fenêtres et du contour des Fences : section `[style]` (recommandée)
+
+Les fenêtres du tableau de bord et le contour des Fences doivent **appartenir à ton thème** : pas de néon sur un thème nature, pas de branches sur un thème cyberpunk. Ajoute une section `[style]` (n'importe où dans `fond.ini`) :
+
+```ini
+[style]
+modele = verre              ; neon (coin coupé, filets, numéros) | verre (arrondi, doux) | minimal (filet sous le titre) | aucun (texte seul sur l'image)
+police = elegante           ; moderne | etroite | elegante (à empattements) | manuscrite | ronde
+coins = 18                  ; rayon des coins, en pixels de l'image (0 = droits)
+bordure = 0                 ; épaisseur du trait autour des fenêtres (0 = aucun)
+lueur = non                 ; oui : halo doux autour du trait
+voile = 0.5                 ; opacité du fond des fenêtres, 0 à 1
+teinte = 0b1408             ; couleur du fond des fenêtres
+texte = efe8d4              ; couleur des valeurs (les titres prennent couleur1 du [widget])
+graphiques = doux           ; segments (petits carrés) | doux (formes lisses qui bougent en continu) | vagues (doux + mémoire remplie d'eau qui ondule)
+numeros = non               ; numéros « 01 » en haut à droite
+filets = non                ; trait fin à droite du titre
+cadre = cadre.png, 80, 46   ; image du cadre, marge de ses coins (pixels de cadre.png), épaisseur affichée (pixels de l'image du fond)
+texture = ecorce.jpg        ; facultatif : image de fond des fenêtres (parchemin, pierre, écorce…)
+fences = lueur              ; contour des groupes d'icônes Fences : neon (animé, qui tourne) | trait (fixe, le plus économe) | lueur (respire doucement) | aucun
+fences_couleurs = 8fd36a, e0b860   ; une ou deux couleurs (sinon celles des jauges)
+fences_coins = 14           ; rayon des coins du contour
+fences_epaisseur = 2        ; épaisseur du trait du contour
+```
+
+Sans section `[style]`, le logiciel utilise `verre` avec un contour `neon`. Toutes les lignes sont facultatives : le modèle choisi donne les valeurs par défaut.
+
+**Les graphiques** (`graphiques`) : barres, courbes et cœurs du processeur sont dessinés et animés par le logiciel, tu n'as rien à écrire dans `effets.hlsl`. Choisis selon le thème :
+- `segments` (par défaut) : petits carrés, une mise à jour par seconde. Cyberpunk, rétro, tableau de bord technique. Le plus économe.
+- `doux` : crêtes lumineuses, courbes qui défilent, barres pleines. Nature, fantastique, élégant, sport. Coûte un peu plus de puce graphique.
+- `vagues` : comme `doux`, et la fenêtre `memoire` se remplit d'un liquide dont le niveau suit la mémoire utilisée. Mer, lac, pluie, potion, lave. Mets un widget `memoire` d'au moins 600 × 230. La surface du liquide prend `couleur1` de ce widget, le fond prend `couleur2` : choisis deux couleurs vives et voisines (turquoise et violet, bleu et indigo). Si `couleur2` est chaude (doré, orange), le logiciel tire le fond du liquide de `teinte`.
+
+**Le cadre en image** (`cadre.png`) donne aux fenêtres une vraie forme : branches, lianes, pierre gravée, or ancien, os, circuits… Règles :
+- PNG **carré** (512 à 1024 px), **fond transparent** (canal alpha) ou, si tu ne peux pas, fond **noir pur** `#000000` : le logiciel rend alors le noir transparent tout seul (évite donc le noir dans le motif lui-même).
+- Le motif fait le **tour** de l'image ; le centre est vide (transparent).
+- Le logiciel découpe l'image en 9 morceaux : les 4 coins (carrés de `marge` pixels) restent intacts, les bords s'étirent. Mets donc les ornements dans les coins et des bords **réguliers** (qui supportent l'étirement), d'épaisseur à peu près égale à `marge`.
+- Les bords doivent aussi pouvoir **se répéter** : DragonPulse les étire, DragonPulse Barre les met bout à bout le long de la barre. Le début et la fin de chaque bord se raccordent donc sans coupure visible, et les quatre bords ont la même épaisseur.
+- Le motif reste lisible **en petit** : sur la barre, le cadre est affiché environ un tiers plus fin que sur les fenêtres.
+- `épaisseur affichée` : 30 à 60 pixels de l'image du fond. Le contenu de la fenêtre se place automatiquement à l'intérieur du cadre.
+- Livre `cadre.png` (et `texture` si tu en utilises une) avec les autres fichiers, dans le même dossier ou le même `.zip`.
+
+### DragonPulse Barre : ce qu'elle reprend de ton thème
+
+La barre lit le même `fond.ini`, sans rien d'autre à écrire :
+
+| Dans `fond.ini` | Sur la barre |
+|---|---|
+| `[style]` `fences_couleurs` | la première couleur sert aux lueurs, aux mesures et aux repères des fenêtres ouvertes, la deuxième aux accents ; sans cette ligne, la barre prend `couleur1` de la première jauge |
+| `[style]` `teinte` et `texte` | fond de la barre, heure et textes |
+| `[style]` `police` et `coins` | écriture, arrondi quand la barre est sans cadre |
+| `[style]` `cadre` | cadre autour de la barre ; s'il n'y en a pas, un simple trait lumineux |
+| `[fond]` `titre` | nom du thème dans ses réglages |
+
+Écris donc **toujours** `fences_couleurs`, `teinte` et `texte`, même si l'utilisateur ne range pas ses icônes dans des cadres (mets alors `fences = aucun`). `texte` doit rester très lisible sur `teinte` : clair sur sombre, ou l'inverse. N'invente ni fichier ni section `[barre]` : elle ne serait pas lue.
+
+## `effets.hlsl`
+
+C'est du HLSL (Shader Model 5.0). Le logiciel ajoute avant ton fichier des déclarations communes, et après lui le reste du moteur. **Écris uniquement des fonctions**, sans `cbuffer`, sans `Texture2D`, sans `SamplerState`, sans point d'entrée. Tu dois fournir exactement ces deux fonctions :
+
+```hlsl
+// Ce pixel bouge-t-il ? x > 0,1 : il change à chaque image ; y > 0,1 : il change au passage du balayage (laisse 0).
+float2 Anime(Panneau p, float2 px, float3 c);
+// Couleur finale du pixel (avant jauges, lueurs et étiquettes).
+float3 Effet(Panneau p, float2 px, float2 q, float3 c0);
+```
+
+- `px` : position du pixel à l'écran, en pixels.
+- `c`, `c0` : couleur d'origine de l'image à cet endroit (0 à 1).
+- `q` : position dans l'image sans déformation ; `q.x` va de 0 à 1 sur la largeur de l'image.
+
+**Règle essentielle** : le logiciel appelle `Anime` une seule fois au démarrage pour savoir quelles zones redessiner (carrés de 32 pixels). Ensuite, seules ces zones sont redessinées. Donc :
+- `Anime` doit être > 0,1 **partout où `Effet` change avec le temps**, et 0 ailleurs ;
+- `Anime` doit dépendre de la **couleur** `c` (masque de couleur), pas du temps ;
+- moins il y a de zones animées, moins le fond consomme. Vise moins de 30 % de l'écran.
+
+### Ce que tu peux utiliser
+
+| Nom | Description |
+|---|---|
+| `ecran.x`, `ecran.y` | largeur et hauteur de l'écran en pixels |
+| `ecran.z` | unité de taille : hauteur de l'écran / 1067 (multiplie tes distances en pixels par elle) |
+| `ecran.w` | temps en secondes (repart à 0 toutes les heures : utilise des fonctions périodiques) |
+| `reglages.x` | intensité choisie par l'utilisateur (0 à 2, 1 par défaut) : multiplie la force de tes effets par elle |
+| `p.cercle` | centre x, centre y, rayon de la jauge (pixels écran), w = angle de rotation |
+| `p.c1` | couleur1 (rgb) et w = numéro `effet` de fond.ini |
+| `p.c2` | couleur2 (rgb) et **w = charge de 0 à 1** |
+| `p.img` | x = échelle (pixels écran par pixel d'image), y = largeur, z = hauteur de l'image d'origine |
+| `p.geo` | z, w = position à l'écran du coin haut-gauche de l'image |
+| `noise(float2)`, `fbm(float2)` | bruit doux entre 0 et 1 (fbm = deux couches) |
+| `hash(float2)` | valeur pseudo-aléatoire entre 0 et 1, fixe par pixel |
+| `Decale(px, d)` | couleur de l'image à `px + d` (pour onduler, déformer) |
+| `Dessin.Load(int3(int2(px), 0))` | couleur de l'image à un pixel (`.rgb`) |
+| `TAU` | 2π |
+| `PosImage(p, px)` | position du pixel **dans l'image livrée**, en pixels : c'est elle qu'on compare aux coordonnées que tu as repérées sur l'image |
+| `Pulse(periode, phase)` | battement doux de 0 à 1 (période en secondes) |
+| `Scintille(vitesse, graine)` | scintillement **irrégulier** de 0 à 1 ; vitesse = changements par seconde (néon qui grésille, foudre, braise) |
+| `Flash(frequence, graine)` | éclair : 0 la plupart du temps, puis un flash bref avec un écho ; fréquence = éclairs par minute environ |
+| `Vague(s, dir, ecart, periode)` | bande lumineuse qui parcourt l'image dans la direction `dir` ; `s` = PosImage ; `ecart` en pixels d'image |
+| `Graine(s, taille)` | valeur fixe par case de `taille` pixels : des morceaux voisins ne clignotent pas ensemble (`Scintille(8, Graine(s, 200))`) |
+
+Pour convertir une position de l'image en pixels écran : `p.geo.zw + pos_image * p.img.x`.
+
+### Contraintes de performance
+
+- Commence chaque effet par un masque de couleur et `[branch] if (masque > 0.0) { ... }` : les pixels hors masque doivent sortir tout de suite.
+- Pas de boucle de plus de 8 tours, pas de tableau, pas de récursion.
+- Au maximum 4 appels à `fbm` ou `Decale` par pixel.
+- Pas d'animation lente au point d'être invisible : voir ci-dessous.
+
+### L'animation doit se voir
+
+C'est la raison d'être du logiciel. Un regard de deux secondes sur le bureau doit suffire à voir que l'image est vivante, **même quand le PC est au repos** (charge proche de 0).
+
+- Au repos, chaque élément animé change de luminosité d'au moins **40 %**, sur un rythme de **0,5 à 4 secondes**. Pas de cycle de 10 secondes ou plus.
+- La charge `p.c2.w` **ajoute** de la vitesse et de l'éclat ; elle ne doit pas être nécessaire pour voir quelque chose.
+- Anime **tous** les éléments du même type, pas seulement un : si l'image contient des éclairs à gauche et à droite, tous scintillent.
+- Évite les teintes ajoutées partout : on renforce ce qui brille déjà dans l'image (`col = c0 * (1.0 + masque * k)`).
+
+Recettes conseillées :
+
+| Élément de l'image | Recette |
+|---|---|
+| Foudre, éclairs | `Scintille(8 à 15, Graine(s, 200))` pour le grésillement permanent + `Flash(8 + 40 * charge, graine)` pour les grands éclairs + éventuellement `Vague` le long des branches |
+| Néons | `Pulse(1 à 2 s)` + de rares coupures : `1 - 0.7 * Flash(4, graine)` |
+| Feu, braises | `Decale` avec `fbm` (ondulation) + `Scintille(6, Graine(s, 60))` |
+| Yeux, cristaux, cœur lumineux | `Pulse(2 à 3 s)`, plus vif avec la charge |
+| Eau, aurore, fumée | `Decale` avec `fbm` qui défile lentement + `Vague` |
+| Étoiles | `Scintille(2 à 4, Graine(s, 40))` sur les pixels très clairs |
+| Anneaux, cadrans | un arc lumineux qui tourne : angle avec `atan2` autour de `p.cercle.xy` |
+
+### Exemple : foudre qui grésille et éclate
+
+```hlsl
+float Foudre(float3 c, float2 s) {
+    float m = smoothstep(0.40, 0.85, c.b) * smoothstep(0.06, 0.22, c.b - c.r);   // bleu dominant et lumineux
+    return m * (1.0 - smoothstep(900.0, 1050.0, s.x));                           // seulement la partie gauche de l'image
+}
+float2 Anime(Panneau p, float2 px, float3 c) { return float2(Foudre(c, PosImage(p, px)), 0); }
+float3 Effet(Panneau p, float2 px, float2 q, float3 c0) {
+    float2 s = PosImage(p, px);
+    float f = Foudre(c0, s), load = p.c2.w;
+    float3 col = c0;
+    [branch] if (f > 0.0) {
+        float gresille = Scintille(7.0 + 10.0 * load, Graine(s, 220.0));
+        float flash = Flash(8.0 + 40.0 * load, 1.0);
+        float k = -0.45 + 0.75 * gresille + 2.2 * flash;
+        col = c0 * (1.0 + f * k * reglages.x) + float3(0.45, 0.8, 1.0) * f * flash * 0.6 * reglages.x;
+    }
+    return col;
+}
+```
+
+### Autre exemple : couleurs vives et flammes
+
+```hlsl
+// Couleurs vives et lumineuses : elles respirent. Flammes rouge-orangé : elles ondulent.
+float Vif(float3 c) {
+    float mx = max(c.r, max(c.g, c.b)), mn = min(c.r, min(c.g, c.b));
+    return smoothstep(0.30, 0.55, mx - mn) * smoothstep(0.45, 0.80, mx);
+}
+float Flamme(float3 c) {
+    float gr = c.g / max(c.r, 0.001);
+    return smoothstep(0.45, 0.75, c.r) * (1.0 - smoothstep(0.55, 0.72, gr)) * smoothstep(0.10, 0.30, c.r - c.b);
+}
+
+float2 Anime(Panneau p, float2 px, float3 c) { return float2(max(Vif(c), Flamme(c)), 0); }
+
+float3 Effet(Panneau p, float2 px, float2 q, float3 c0) {
+    float t = ecran.w, load = p.c2.w, force = reglages.x;
+    float3 col = c0;
+    float f = Flamme(c0);
+    [branch] if (f > 0.0) {
+        float amp = (0.0012 + 0.0035 * load) * force;
+        float2 n = float2(fbm(q * float2(9, 7) + float2(0, t * 1.3)), fbm(q * float2(8, 6) + float2(5.2, t * 1.1))) - 0.5;
+        col = Decale(px, n * amp * f * float2(1.0, 1.6) * float2(p.img.y, p.img.z) * p.img.x);
+    }
+    float v = Vif(col);
+    [branch] if (v > 0.0) {
+        float onde = fbm(q * 5.0 + float2(t * (0.12 + 0.45 * load), -t * 0.08));
+        col += col * v * (0.08 + 0.5 * load) * (0.3 + 1.0 * onde) * force;
+    }
+    return col;
+}
+```
+
+Idées d'effets : un néon qui pulse (`sin(t * vitesse)` sur un masque de couleur), un radar qui tourne autour de `p.cercle.xy` (angle avec `atan2`), un reflet qui glisse en diagonale (`frac(t * 0.05)`), de l'eau qui ondule (`Decale` avec `fbm`), des étoiles qui scintillent (`hash(floor(q * 80))`). Pour donner un effet différent à chaque zone, teste `p.c1.w` (le numéro `effet`).
+
+## Vérifie avant de livrer
+
+Le logiciel n'affiche aucun message d'erreur : si ton `effets.hlsl` ne compile pas ou anime plus de 55 % de l'écran, il est **remplacé sans prévenir** par des effets automatiques simples, et ton travail est perdu. Relis donc chaque point :
+
+1. `effets.hlsl` contient exactement les deux fonctions `float2 Anime(Panneau p, float2 px, float3 c)` et `float3 Effet(Panneau p, float2 px, float2 q, float3 c0)`, avec ces signatures exactes, chacune terminée par un `return`.
+2. Tous les nombres à virgule s'écrivent avec un point et sont des `float` (`0.5`, `2.0`), jamais `2` seul dans un calcul de couleur ; pas de `int` mélangé aux `float3`.
+3. Chaque variable est déclarée avant usage, chaque accolade et parenthèse est fermée, chaque ligne finit par `;`.
+4. Tu n'utilises que les fonctions et variables listées dans « Ce que tu peux utiliser » et les fonctions HLSL de base (`sin`, `cos`, `frac`, `lerp`, `smoothstep`, `saturate`, `length`, `atan2`, `pow`, `abs`, `max`, `min`).
+5. `Anime` ne renvoie `x > 0,1` que sur les touches lumineuses (masque de couleur strict) : ces zones couvrent **moins de 30 %** de l'image, jamais le fond sombre. Dans `Effet`, chaque effet commence par son masque et `[branch] if (masque > 0.0)`.
+6. `fond.ini` : `[fond]` avec `titre` et `image` (nom exact du fichier livré), puis 1 à 4 blocs `[panneau]` avec `mesure` (une différente par jauge), `couleur1`, `couleur2` et `cercle`. Une section `[style]` accorde les fenêtres, les graphiques et le contour des Fences au thème ; elle contient `teinte`, `texte` et `fences_couleurs`, qui habillent aussi DragonPulse Barre ; chaque fichier qu'elle cite (`cadre`, `texture`) est livré.
+7. `fond.ini` ne contient aucun commentaire en fin de ligne et aucune clé inventée.
+8. Les positions (`cercle`, `zone`, `halo`) sont dans les dimensions réelles de l'image livrée.
+
+Livre les fichiers seulement quand les 8 points sont respectés.
+
+**Livrables** : l'image du fond, `fond.ini`, `effets.hlsl`, et si ton style en utilise : `cadre.png`, la texture. Idéalement tous réunis dans un `.zip`.
