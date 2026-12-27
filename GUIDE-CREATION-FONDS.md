@@ -5,10 +5,10 @@ Il suffit d'**une seule image**. Le logiciel la met à la taille de l'écran, l'
 ## Le plus simple : demander à une IA le fond ET ses animations
 
 1. Dans les **Réglages**, cliquez sur **Copier le kit pour IA** (le bandeau « Créer votre propre fond avec une IA », en bas à gauche).
-2. Collez-le dans ChatGPT ou Claude, puis donnez votre idée (« le rugby », « une forêt enchantée »…). L’IA ne crée rien tout de suite : elle vous pose d’abord quelques questions (la scène, ce qui bouge, la place et les cadres des fenêtres, le contour des Fences…) avec des propositions. Répondez simplement « 2 », « mélange 1 et 3 » ou « choisis pour moi ».
-3. L'IA vous donne l'image, `fond.ini` (les jauges) et `effets.hlsl` (les animations), si possible réunis dans un `.zip`.
-4. Dans les **Réglages**, cliquez sur **Ajouter un fond** : choisissez le `.zip`, ou les trois fichiers ensemble (Ctrl + clic).
-5. Le logiciel vérifie tout seul, sans vous déranger : le kit donne à l'IA toutes les règles et une liste de contrôle à relire avant de livrer. Si malgré tout une animation est trop lourde ou illisible, il la remplace en silence par ses effets automatiques, légers : le fond s'affiche toujours et reste économe.
+2. Collez-le dans ChatGPT, Claude ou Gemini, puis donnez votre idée (« le rugby », « une forêt enchantée »…) ou joignez votre propre image. Le kit indique aussi à l'IA la taille de votre écran, pour une image nette, même sur un écran très large.
+3. L'IA avance en quatre étapes, une par message, et attend votre accord à chaque fois : elle regarde d'abord votre image et son univers, puis vous propose trois idées complètes, avec un cadre qui va avec (écorce et feuilles pour la nature, traits d'encre et énergie pour un manga, métal et circuits pour la technologie) ; elle montre l'image seule ; elle dessine le cadre et règle les fenêtres ; enfin elle livre le `.zip`. Répondez simplement « 2 », « mélange 1 et 3 » ou « choisis pour moi ».
+4. Dans les **Réglages**, cliquez sur **Ajouter un fond** : choisissez le `.zip`, ou les fichiers ensemble (Ctrl + clic).
+5. Le logiciel contrôle tout. S'il trouve un défaut (fenêtres qui se chevauchent, animation illisible ou trop lourde, cadre manquant…), le fond s'affiche quand même et un bandeau orange apparaît : cliquez sur **Copier la correction**, collez-la dans la même discussion avec l'IA, copiez sa réponse, puis cliquez sur **Coller la réponse**. Le thème se corrige aussitôt, et les fenêtres que vous avez déplacées restent à leur place. Si l'IA refait le cadre, ajoutez simplement la nouvelle image avec **Ajouter un fond**.
 
 ## Avec une image seule, en 3 étapes
 

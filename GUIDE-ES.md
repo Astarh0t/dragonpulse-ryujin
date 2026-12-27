@@ -5,10 +5,10 @@
 ## Lo más fácil: pedir a una IA el fondo Y sus animaciones
 
 1. En **Ajustes**, haz clic en **Copiar el kit para IA** (la franja «Crea tu propio fondo con una IA», abajo a la izquierda).
-2. Pégalo en ChatGPT o Claude y cuenta tu idea («rugby», «un bosque encantado»…). La IA te hace primero algunas preguntas y te da sugerencias. Responde simplemente «2», «mezcla la 1 y la 3» o «elige tú».
-3. La IA te da la imagen, `fond.ini` (los indicadores) y `effets.hlsl` (las animaciones), en un `.zip` si es posible.
-4. En **Ajustes**, haz clic en **Añadir un fondo** y elige el `.zip`, o los tres archivos juntos (Ctrl + clic).
-5. DragonPulse lo comprueba todo solo. Si una animación es demasiado pesada o no se puede leer, la sustituye por efectos automáticos ligeros: tu fondo siempre se muestra y consume poco.
+2. Pégalo en ChatGPT, Claude o Gemini y cuenta tu idea («rugby», «un bosque encantado»…) o adjunta tu propia imagen. El kit también le indica a la IA el tamaño de tu pantalla, para una imagen nítida incluso en una pantalla muy ancha.
+3. La IA avanza en cuatro pasos, uno por mensaje, y espera tu visto bueno cada vez: primero mira tu imagen y su universo, y te propone tres ideas completas con un marco a juego (corteza y hojas para la naturaleza, trazos de tinta y energía para un manga, metal y circuitos para la tecnología); muestra la imagen sola; dibuja el marco y coloca las ventanas; por último entrega el `.zip`. Responde simplemente «2», «mezcla la 1 y la 3» o «elige tú».
+4. En **Ajustes**, haz clic en **Añadir un fondo** y elige el `.zip`, o los archivos juntos (Ctrl + clic).
+5. DragonPulse lo comprueba todo. Si encuentra un defecto (ventanas superpuestas, una animación ilegible o demasiado pesada, un marco que falta…), el fondo se muestra igualmente y aparece una franja naranja: haz clic en **Copiar la corrección**, pégala en la misma conversación con la IA, copia su respuesta y haz clic en **Pegar la respuesta**. El tema se corrige al momento, y las ventanas que has movido se quedan en su sitio. Si la IA rehace el marco, añade la nueva imagen con **Añadir un fondo**.
 
 ## Con una sola imagen, en 3 pasos
 

@@ -5,10 +5,10 @@
 ## The easiest way: ask an AI for the wallpaper AND its animations
 
 1. In **Settings**, click **Copy the AI kit** (the “Create your own background with AI” banner, bottom left).
-2. Paste it into ChatGPT or Claude, then give your idea (“rugby”, “an enchanted forest”…). The AI asks you a few questions first and offers suggestions. Just answer “2”, “mix 1 and 3” or “you choose”.
-3. The AI gives you the image, `fond.ini` (the gauges) and `effets.hlsl` (the animations), in a `.zip` if possible.
-4. In **Settings**, click **Add a background** and choose the `.zip`, or the three files together (Ctrl + click).
-5. DragonPulse checks everything by itself. If an animation is too heavy or can't be read, it is replaced with light automatic effects: your wallpaper always shows and stays efficient.
+2. Paste it into ChatGPT, Claude or Gemini, then give your idea (“rugby”, “an enchanted forest”…) or attach your own picture. The kit also tells the AI your screen size, so the image stays sharp, even on a very wide screen.
+3. The AI works in four steps, one per message, and waits for your approval each time: it first looks at your picture and its world, then offers three complete ideas with a frame to match (bark and leaves for nature, ink strokes and energy for manga, metal and circuits for technology); it shows the image alone; it draws the frame and sets the panels; finally it delivers the `.zip`. Just answer “2”, “mix 1 and 3” or “you choose”.
+4. In **Settings**, click **Add a background** and choose the `.zip`, or the files together (Ctrl + click).
+5. DragonPulse checks everything. If it finds a flaw (overlapping panels, an animation that is too heavy or can't be read, a missing frame…), your wallpaper still shows and an orange banner appears: click **Copy the fix request**, paste it into the same chat with the AI, copy its answer, then click **Paste the answer**. The theme is corrected at once, and the panels you moved stay where you put them. If the AI redraws the frame, simply add the new image with **Add a background**.
 
 ## With a single image, in 3 steps
 
