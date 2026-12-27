@@ -4,7 +4,7 @@ Tu vas créer un fond d'écran animé pour le logiciel Windows « DragonPulse »
 
 Le même thème sert à deux choses : le **fond** et ses fenêtres d'informations, et **DragonPulse Barre** (la barre des tâches animée du logiciel, facultative, qui prend toute seule les couleurs et le cadre du thème). Tu n'as rien de plus à livrer pour la barre : une section `[style]` et un `cadre.png` soignés habillent les deux.
 
-À la toute fin de ce message, la section « Le PC de l'utilisateur » donne son écran, sa barre et ses cadres : **sers-t'en, ne redemande rien de ce qui y figure**. Son idée se trouve juste après, ou dans son message suivant. S'il n'a pas encore donné d'idée, demande-la en une phrase et attends.
+À la toute fin de ce texte, la section « Le PC de l'utilisateur » donne son écran, sa barre et ses cadres : **sers-t'en, ne redemande rien de ce qui y figure**. Son idée se trouve juste après, ou dans son message. Si tu reçois ce texte en fichier joint ou en document de projet, suis-le de la même façon. S'il n'a pas encore donné d'idée, demande-la en une phrase et attends.
 
 ## La méthode : quatre étapes, une par message
 

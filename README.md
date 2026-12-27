@@ -27,13 +27,13 @@ Le fond d'écran animé et la barre des tâches de DragonPulse, réunis en un se
 - Un interrupteur pour le fond, un pour la barre : allumez l'un, l'autre ou les deux, le logiciel s'en souvient
 - Une seule fenêtre de réglages, deux onglets, un même aperçu du bureau ; la vraie barre change en direct
 - Une seule mise à jour, en un clic depuis les réglages ; si elle ne démarre pas, l'ancienne version revient
-- En français, en anglais et en espagnol, selon la langue de Windows
+- En français, anglais, espagnol, allemand, portugais, italien, polonais et turc, selon la langue de Windows
 
 ## Créer votre thème
 
 Dans les réglages, « Ajouter un fond » accepte une simple image. « Copier le kit pour IA » donne à ChatGPT ou Claude tout ce qu'il faut pour créer un thème complet, et la barre l'adopte aussitôt.
 
-**[Le kit pour IA](KIT-IA.md)** · **[Le guide](GUIDE-CREATION-FONDS.md)** · [Guide in English](GUIDE-EN.md) · [Guía en español](GUIDE-ES.md)
+**[Le guide pas à pas](https://astarh0t.github.io/dragonpulse-ryujin/guide.html)** · [English](https://astarh0t.github.io/dragonpulse-ryujin/guide-en.html) · [Español](https://astarh0t.github.io/dragonpulse-ryujin/guide-es.html) · [Deutsch](https://astarh0t.github.io/dragonpulse-ryujin/guide-de.html) · [Português](https://astarh0t.github.io/dragonpulse-ryujin/guide-pt.html) · [Italiano](https://astarh0t.github.io/dragonpulse-ryujin/guide-it.html) · [Polski](https://astarh0t.github.io/dragonpulse-ryujin/guide-pl.html) · [Türkçe](https://astarh0t.github.io/dragonpulse-ryujin/guide-tr.html)
 
 ## Installer
 
@@ -60,7 +60,7 @@ Vous avez déjà DragonPulse ou DragonPulse Barre ? Ryujin retrouve vos thèmes 
 - **Wallpaper, bar, or both**: you choose; the real bar changes live while you adjust it
 - **One settings window**, one preview, one-click updates
 - **Multi-monitor**: each screen has its own theme, panels and bar (everything, programs only, or stats and clock only); optional glowing outlines for Stardock Fences and PecoFence
-- **Make your own theme** from a single image or with an AI, using the [AI kit](KIT-IA.md) and the [guide](GUIDE-EN.md)
+- **Make your own theme** from a single image or with an AI, using the AI kit and the [step-by-step guide](https://astarh0t.github.io/dragonpulse-ryujin/guide-en.html)
 - In English, French and Spanish; no account, no ads
 
 **[Website](https://astarh0t.github.io/dragonpulse-ryujin/)** · **[Download DragonPulseRyujin.exe](https://github.com/Astarh0t/dragonpulse-ryujin/releases/latest/download/DragonPulseRyujin.exe)**

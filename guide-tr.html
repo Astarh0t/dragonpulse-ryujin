@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yapay zekâ ile arka planınızı yaratın · DragonPulse Ryujin</title>
+<meta name="description" content="Fikir sizden. Yapay zekâ resmi, çerçeveyi ve animasyonları hazırlar. DragonPulse onu canlı bir arka plana dönüştürür.">
+<meta name="author" content="ASTARHOT">
+<link rel="icon" href="images/logo.webp">
+<link rel="alternate" hreflang="fr" href="https://astarh0t.github.io/dragonpulse-ryujin/guide.html">
+<link rel="alternate" hreflang="en" href="https://astarh0t.github.io/dragonpulse-ryujin/guide-en.html">
+<link rel="alternate" hreflang="es" href="https://astarh0t.github.io/dragonpulse-ryujin/guide-es.html">
+<link rel="alternate" hreflang="de" href="https://astarh0t.github.io/dragonpulse-ryujin/guide-de.html">
+<link rel="alternate" hreflang="pt" href="https://astarh0t.github.io/dragonpulse-ryujin/guide-pt.html">
+<link rel="alternate" hreflang="it" href="https://astarh0t.github.io/dragonpulse-ryujin/guide-it.html">
+<link rel="alternate" hreflang="pl" href="https://astarh0t.github.io/dragonpulse-ryujin/guide-pl.html">
+<link rel="alternate" hreflang="tr" href="https://astarh0t.github.io/dragonpulse-ryujin/guide-tr.html">
+<meta property="og:title" content="Yapay zekâ ile arka planınızı yaratın">
+<meta property="og:image" content="https://astarh0t.github.io/dragonpulse-ryujin/images/guide/renard-bureau.webp">
+<style>
+  @font-face { font-family: "Chakra Petch"; font-weight: 400; src: url(polices/ChakraPetch-Regular.woff2) format("woff2"); }
+  @font-face { font-family: "Chakra Petch"; font-weight: 600; src: url(polices/ChakraPetch-SemiBold.woff2) format("woff2"); }
+  :root { --nuit: #03090c; --carte: #0b1418; --trait: rgba(185,203,208,.26); --eclair: #3FE0E8; --argent: #B9CBD0; --ecume: #ECF6F7; --titre: "Chakra Petch", "Bahnschrift", sans-serif; --corps: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; --bord: clamp(1.25rem, 5vw, 5.5rem); }
+  * { box-sizing: border-box; } html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--nuit); color: var(--ecume); font: 400 1.0625rem/1.6 var(--corps); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  img, video { display: block; max-width: 100%; height: auto; } a { color: var(--eclair); }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--eclair); outline-offset: 3px; border-radius: 6px; }
+  h1, h2, h3, p, ol, ul { margin: 0; padding: 0; } h1, h2, h3 { font-family: var(--titre); font-weight: 600; line-height: 1.06; letter-spacing: -.012em; text-wrap: balance; }
+  h1 { font-size: clamp(2.7rem, 5vw, 5rem); } h2 { font-size: clamp(2rem, 3.6vw, 3.3rem); } h3 { font-size: clamp(1.45rem, 2vw, 1.95rem); }
+  p { text-wrap: pretty; } .gris { color: var(--argent); }
+  header { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; align-items: center; justify-content: space-between; padding: 1.2rem var(--bord); }
+  .marque { display: flex; align-items: center; gap: .7rem; font: 600 1.05rem/1 var(--titre); color: var(--ecume); text-decoration: none; } .marque img { width: 2.2rem; border-radius: 8px; } .marque span { color: var(--argent); font-weight: 400; }
+  .langues { display: flex; flex-wrap: wrap; gap: .1rem .9rem; font-size: .95rem; } .langues a { color: var(--argent); text-decoration: none; padding: .3rem 0; } .langues a:hover, .langues [aria-current] { color: var(--ecume); } .langues [aria-current] { box-shadow: 0 2px 0 var(--eclair); }
+  section { padding: clamp(2.6rem, 5vw, 5.4rem) var(--bord); } .large { max-width: 92rem; margin-inline: auto; }
+  .tete { padding-top: clamp(1.4rem, 3vw, 3rem); } .tete .large { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(1.6rem, 4vw, 4.5rem); align-items: center; }
+  .tete p { font-size: clamp(1.15rem, 1.45vw, 1.42rem); line-height: 1.45; margin-top: 1.2rem; max-width: 34rem; } .legendes { font-size: .95rem; margin-top: .7rem; }
+  .avantapres { position: relative; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 1px var(--trait), 0 50px 130px -40px rgba(63,224,232,.35); }
+  .avantapres img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .avantapres img + img { clip-path: inset(0 0 0 var(--c, 46%)); }
+  .avantapres::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--c, 46%); width: 3px; margin-left: -1px; background: #fff; box-shadow: 0 0 24px 4px var(--eclair); pointer-events: none; }
+  .avantapres input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; z-index: 2; } .avantapres:focus-within { outline: 3px solid var(--eclair); outline-offset: 3px; }
+  .principe { background: linear-gradient(180deg, transparent, #07161b 22%, #07161b 78%, transparent); } .principe .large { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(1rem, 4vw, 4.5rem); }
+  .principe p { font-size: clamp(1.2rem, 1.75vw, 1.7rem); line-height: 1.45; max-width: 52rem; }
+  .pas { list-style: none; counter-reset: e; margin-top: clamp(1.6rem, 3vw, 3rem); display: grid; gap: clamp(2.6rem, 5vw, 5rem); }
+  .pas li { counter-increment: e; display: grid; grid-template-columns: 4.4rem minmax(0, 1fr) minmax(0, 1.5fr); gap: 0 clamp(1rem, 3vw, 3rem); align-items: center; }
+  .pas li::before { content: counter(e); font: 400 clamp(3.6rem, 6vw, 6rem)/1 var(--titre); color: var(--eclair); } .pas p { color: var(--argent); margin-top: .8rem; font-size: 1.12rem; max-width: 34rem; }
+  .vue { border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 1px var(--trait); background: #10131A; } .vue.photo { box-shadow: 0 0 0 1px var(--trait), 0 40px 110px -40px rgba(63,224,232,.3); }
+  .bulles { padding: clamp(1rem, 2vw, 2rem); display: grid; gap: .8rem; background: #0b0f14; } .bulles p { color: var(--ecume); font-size: 1.05rem; line-height: 1.5; margin: 0; padding: .85rem 1.15rem; border-radius: 16px; background: #1a212a; max-width: 88%; justify-self: start; }
+  .bulles .moi { justify-self: end; background: #0f4148; } .fichier { justify-self: end; display: flex; align-items: center; gap: .7rem; padding: .7rem 1rem; border-radius: 14px; box-shadow: inset 0 0 0 1.5px #3c7d85; font: 600 1rem/1.3 var(--titre); }
+  .garde .large { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.8rem, 6vw, 6rem); align-items: start; } .garde p { margin-top: 1rem; font-size: 1.12rem; color: var(--argent); max-width: 40rem; }
+  .bouton { display: inline-block; margin-top: 1.4rem; padding: .95rem 1.5rem; border-radius: 999px; background: var(--eclair); color: #032328; font: 600 1.1rem/1 var(--titre); text-decoration: none; } .bouton:hover { background: #9ff4f8; } .bouton.creux { background: none; color: var(--ecume); box-shadow: inset 0 0 0 2px var(--eclair); } .bouton.creux:hover { background: #0f3c42; }
+  .idees { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.9rem, 1.6vw, 1.6rem); margin-top: 1.8rem; }
+  .idees button { position: relative; text-align: left; display: flex; flex-direction: column; justify-content: end; min-height: 15.5rem; padding: 1.3rem 1.5rem; border-radius: 16px; overflow: hidden; isolation: isolate; box-shadow: 0 0 0 1px var(--trait); background: var(--i) 50% 30% / cover; transition: box-shadow .15s; }
+  .idees button::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(2,8,11,.96) 20%, rgba(2,8,11,.62) 55%, rgba(2,8,11,.05)); } .idees button:hover { box-shadow: 0 0 0 2px var(--eclair); }
+  .idees span { font-size: 1.12rem; line-height: 1.45; } .idees b { margin-top: .6rem; color: var(--eclair); font: 600 1rem/1.2 var(--titre); }
+  .aide details { border-top: 1px solid var(--trait); padding: 1.05rem 0; max-width: 62rem; } .aide details:last-child { border-bottom: 1px solid var(--trait); } .aide summary { cursor: pointer; font: 600 1.25rem/1.35 var(--titre); } .aide details p { color: var(--argent); margin-top: .6rem; max-width: 52rem; }
+  .aide .liste { margin-top: 1.6rem; }
+  .legende { position: relative; min-height: min(88svh, 52vw); display: flex; align-items: center; justify-content: flex-end; isolation: isolate; overflow: clip; } .legende > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 30%; z-index: -2; }
+  .legende::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(270deg, rgba(2,8,11,.95) 22%, rgba(2,8,11,.6) 48%, transparent 72%), linear-gradient(0deg, var(--nuit), transparent 18%, transparent 84%, var(--nuit)); } .legende > div { width: min(36rem, 100%); }
+  .legende h2 span { display: block; font: 500 clamp(5rem, 11vw, 10.5rem)/1.05 "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", serif; letter-spacing: 0; text-shadow: 0 0 70px rgba(63,224,232,.75); } .legende p { margin-top: 1rem; font-size: 1.12rem; color: #dbe7ea; }
+  footer { padding: 2rem var(--bord) 2.6rem; color: var(--argent); display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content: space-between; }
+  @media (max-width: 60rem) { .tete .large, .principe .large, .garde .large { grid-template-columns: minmax(0, 1fr); } .pas li { grid-template-columns: 3rem minmax(0, 1fr); gap: 1.1rem .8rem; align-items: start; } .pas li::before { font-size: 3rem; } .pas .vue { grid-column: 1 / -1; } }
+  @media (max-width: 40rem) { .idees { grid-template-columns: minmax(0, 1fr); } .legende { min-height: 100svh; align-items: flex-end; } .legende > img { height: 58%; object-position: 30% 30%; } .legende::after { background: linear-gradient(0deg, var(--nuit) 45%, rgba(2,8,11,.55) 64%, transparent 84%); } .bulles p { max-width: 96%; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header><a class="marque" href="./"><img src="images/logo.webp" alt="" width="35" height="35">DragonPulse Ryujin <span>by ASTARHOT</span></a><nav class="langues" aria-label="Dil"><a href="guide.html" lang="fr" hreflang="fr">Français</a><a href="guide-en.html" lang="en" hreflang="en">English</a><a href="guide-es.html" lang="es" hreflang="es">Español</a><a href="guide-de.html" lang="de" hreflang="de">Deutsch</a><a href="guide-pt.html" lang="pt" hreflang="pt">Português</a><a href="guide-it.html" lang="it" hreflang="it">Italiano</a><a href="guide-pl.html" lang="pl" hreflang="pl">Polski</a><a href="guide-tr.html" lang="tr" hreflang="tr" aria-current=page>Türkçe</a></nav></header>
+<main>
+<section class="tete"><div class="large"><div><h1>Yapay zekâ ile arka planınızı yaratın</h1><p class="gris">Fikir sizden. Yapay zekâ resmi, çerçeveyi ve animasyonları hazırlar. DragonPulse onu canlı bir arka plana dönüştürür.</p></div>
+<div><div class="avantapres"><img src="images/guide/renard-image.webp" alt="Dolunay altında gölet kıyısında oturan bir tilki"><img src="images/guide/renard-bureau.webp" alt="Aynı sahne, bambu çerçeveli bilgi pencereleriyle"><input type="range" min="0" max="100" value="46" aria-label="Kaydırın: solda yapay zekânın resmi, sağda bitmiş masaüstü."></div><p class="gris legendes">Kaydırın: solda yapay zekânın resmi, sağda bitmiş masaüstü.</p></div></div></section>
+<section class="principe"><div class="large"><h2>Nasıl çalışır</h2><p>Kit, yapay zekâ için yazılmış bir kılavuzdur. Ona DragonPulse’un okuyabileceği bir arka plan hazırlamayı öğretir ve ekranınızın boyutunu bildirir. Okumanız gerekmez: verin, sonra normal konuşun.</p></div></section>
+<section><div class="large"><h2>Adım adım</h2><ol class="pas">
+<li><div><h3>Kiti alın</h3><p>Ayarlarda, “Arka plan” sekmesinin en altında. “Kiti kopyala” onu yapıştırmaya hazır tutar. “Kaydet” ise dilediğiniz kadar kullanabileceğiniz bir metin dosyası oluşturur.</p></div><div class="vue"><img src="images/guide/bandeau-tr.webp" width="1528" height="143" alt="Programdaki bant: Kiti kopyala, Kaydet ve Rehber düğmeleri"></div></li>
+<li><div><h3>Yapay zekânıza verin</h3><p>ChatGPT, Claude veya Gemini’yi açın. Kiti Ctrl + V ile yapıştırın ya da dosyayı ekleyin. Aynı mesaja fikrinizi yazın. Kendi resminizi de ekleyebilirsiniz.</p></div><div class="vue bulles"><div class="fichier"><svg width="22" height="26" viewBox="0 0 22 26" fill="none" stroke="#3FE0E8" stroke-width="2" aria-hidden="true"><path d="M3 1h11l6 6v18H3zM14 1v6h6M7 13h9M7 18h9"/></svg>DragonPulse yapay zekâ kiti.txt</div><p class="moi">Bu kiti izle. Fikrim: gece, ay ışığında, bambu ormanında bir tilki.</p></div></li>
+<li><div><h3>Bir yön seçin</h3><p>Yapay zekâ üç sürüm önerir: resim, çerçeve ve hareket edenler. Kısaca “1 numara”, “1 ile 3’ü karıştır” veya “sen seç” deyin.</p></div><div class="vue bulles"><p>1. Ay göletinin tilkisi. Su kıyısında kızıl bir tilki, bambu çerçeveler, dalgalanan yansımalar.</p><p>2. Açıklığın bekçisi. Yosunlu bir taşta beyaz bir tilki, küçük mavi alevler.</p><p>3. Mürekkeple bir gece. Japon tarzı bir çizim, fırça darbeli çerçeveler.</p><p class="moi">1 numara, pencereler sağda olsun.</p></div></li>
+<li><div><h3>Resmi onaylayın</h3><p>Size önce yalnızca resmi gösterir. İstediğiniz değişikliği söyleyin ya da “bu kalsın” deyin. Sonra çerçeveyi çizer, pencereleri yerleştirir ve animasyonları hazırlar.</p></div><div class="vue photo"><img src="images/guide/renard-image.webp" width="1600" height="1000" loading="lazy" alt="Dolunay altında gölet kıyısında oturan bir tilki"></div></li>
+<li><div><h3>DragonPulse’a ekleyin</h3><p>Yapay zekânın .zip dosyasını indirin. Ayarlarda “Arka plan ekle”ye tıklayıp dosyayı seçin. Arka plan canlanır, çubuk da onun renklerini alır.</p></div><div class="vue photo"><img src="images/guide/renard-bureau.webp" width="1600" height="1000" loading="lazy" alt="Aynı sahne, bambu çerçeveli bilgi pencereleriyle"></div></li>
+</ol></div></section>
+<section class="garde"><div class="large"><div><h2>Kit elinizin altında olsun</h2><p>ChatGPT veya Claude’da bir proje oluşturup kit dosyasını ekleyin. Projedeki her yeni sohbet onu zaten bilir: geriye yalnızca fikriniz kalır. Ekranınızı değiştirirseniz yeni bir kit kaydedin.</p></div><div><h2>Yalnızca kit</h2><p>DragonPulse’u yüklemeden önce denemek ister misiniz? Kiti buradan indirin. Yapay zekâ ekran boyutunuzu soracaktır. Programdaki kit bunu zaten bilir.</p><a class="bouton creux" href="kit/tr/DragonPulse%20yapay%20zekâ%20kiti.txt" download>Kiti indir</a></div></div></section>
+<section><div class="large"><h2>Başlangıç için fikirler</h2><p class="gris" style="margin-top:.8rem">Kopyalamak için bir fikre tıklayın, sonra dilediğinizi değiştirin.</p><div class="idees"><button style="--i:url(images/forge-volcan-petit.webp)" data-fait="Kopyalandı!"><span>Bir yanardağın kalbinde bir ocak, akan lavlar ve kıvılcımlar, oyma taş pencereler.</span><b>Bu fikri kopyala</b></button><button style="--i:url(images/nuit-cerisiers-petit.webp)" data-fait="Kopyalandı!"><span>Gece bir Japon tapınağı, çiçek açmış kirazlar ve suya yansıyan fenerler.</span><b>Bu fikri kopyala</b></button><button style="--i:url(images/ruelle-tokyo-petit.webp)" data-fait="Kopyalandı!"><span>Yağmur altında bir Tokyo sokağı, küçük bir tezgâh, pembe ve mavi neonlar.</span><b>Bu fikri kopyala</b></button><button style="--i:url(images/cockpit-stellaire-petit.webp)" data-fait="Kopyalandı!"><span>Bir gezegenin ve mor bir bulutsunun karşısında, uzay gemisinin kokpiti.</span><b>Bu fikri kopyala</b></button></div></div></section>
+<section class="aide"><div class="large"><h2>Bir yerde takılırsanız</h2><div class="liste"><details><summary>DragonPulse’da turuncu bir bant çıkıyor</summary><p>Program düzeltilecek bir şey buldu. “Düzeltmeyi kopyala”ya tıklayıp aynı sohbete yapıştırın. Sonra yapay zekânın yanıtını kopyalayın ve “Yanıtı yapıştır”a tıklayın.</p></details><details><summary>Yapay zekâ resim oluşturamıyor</summary><p>Resmin tarifini isteyin, bunu resim üreten bir yapay zekâya verin ve sonucu geri gönderin. Sonraki adımdan devam eder.</p></details><details><summary>.zip dosyası gelmiyor</summary><p>Dosyaları tek tek isteyin. “Arka plan ekle”de Ctrl tuşunu basılı tutarak hepsini birlikte seçin.</p></details><details><summary>Sonucu beğenmedim</summary><p>Kendi sözlerinizle söyleyin: “çerçeve fazla sade”, “suda daha çok hareket”, “pencereler yüzü kapatıyor”. Yapay zekâ yalnızca o bölümü yeniler.</p></details><details><summary>Yalnızca bir fotoğrafım var</summary><p>“Arka plan ekle” tek bir resmi de kabul eder. DragonPulse onu ekranınıza uydurur ve ışıklarını canlandırır.</p></details><details><summary>Arka planımı paylaşabilir miyim?</summary><p>Resim sizinse evet. Yayımlamak veya satmak için başkalarına ait karakter ve markalardan kaçının.</p></details></div></div></section>
+<section class="legende"><img src="images/dragon-orage.webp" alt="" loading="lazy"><div><h2><span lang="ja">龍神</span>Ryujin</h2><p>Japon geleneğinde Ryūjin denizin ejder tanrısıdır. Gelgitlere hükmeden iki mücevheri korur. Bu program onun adını taşır: iki mücevher, arka plan ve çubuk, ve tüm masaüstünüz aynı ritimle hareket eder.</p><p><b>Bir ASTARHOT eseri. Her program bir efsanenin adını taşır.</b></p><a class="bouton" href="https://github.com/Astarh0t/dragonpulse-ryujin/releases/latest/download/DragonPulseRyujin.exe">DragonPulse Ryujin’i indir</a></div></section>
+</main>
+<footer><span>DragonPulse Ryujin by <b>ASTARHOT</b></span><a href="./">DragonPulse Ryujin sayfasını gör</a></footer>
+<script>
+const aa = document.querySelector(".avantapres"); aa.querySelector("input").oninput = (e) => aa.style.setProperty("--c", e.target.value + "%");
+document.querySelectorAll(".idees button").forEach((b) => b.onclick = async () => { const n = b.querySelector("b"), t = n.textContent; try { await navigator.clipboard.writeText(b.querySelector("span").textContent); n.textContent = b.dataset.fait; } catch { return; } setTimeout(() => n.textContent = t, 2200); });
+</script>
+</body>
+</html>
