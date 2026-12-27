@@ -20,9 +20,8 @@ Il suffit d'**une seule image**. Le logiciel la met à la taille de l'écran, l'
 
 | Zone | Ce qu'on y fait |
 |---|---|
-| Fond d'écran, Barre | Les deux onglets, en haut. Le point vert dit ce qui est en marche |
 | Grand aperçu | Votre écran en petit : le fond, ses fenêtres et la barre. Glissez les cercles pour placer les jauges, molette pour leur taille |
-| Fond, Barre, Les deux | Ce que vous voulez à l'écran. Le choix est gardé au prochain démarrage |
+| Fond d'écran, Barre | Les deux boutons du haut. Cliquez sur le nom pour régler, sur l'interrupteur pour allumer ou éteindre. Allumez l'un, l'autre ou les deux, puis **Enregistrer** : le choix est gardé au prochain démarrage |
 | Écran 1, Écran 2… | Apparaît quand plusieurs écrans sont branchés : chacun a son thème, ses fenêtres et sa barre |
 | Disposer en plein écran | Ouvre l'éditeur sur tout l'écran (aussi en cliquant sur l'aperçu) |
 | Barre des tâches animée | Dit comment la barre est réglée ; **Régler la barre** ouvre son onglet |

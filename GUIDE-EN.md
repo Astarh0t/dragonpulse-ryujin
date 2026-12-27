@@ -20,9 +20,8 @@
 
 | Area | What you do there |
 |---|---|
-| Background, Bar | The two tabs at the top. A green dot shows what is running |
 | Large preview | Your screen in small: the background, its panels and the bar. Drag the circles to place the gauges, wheel to resize |
-| Background, Bar, Both | What you want on screen. The choice is kept for the next start |
+| Background, Bar | The two buttons at the top. Click the name to adjust, the switch to turn it on or off. Turn on one or both, then **Save**: the choice is kept for the next start |
 | Screen 1, Screen 2… | Shown when several screens are plugged in: each one has its own theme, panels and bar |
 | Arrange in full screen | Opens the editor on the whole screen |
 | Animated taskbar | Shows how the bar is set; **Bar settings** opens its tab |

@@ -24,7 +24,7 @@ Le fond d'écran animé et la barre des tâches de DragonPulse, réunis en un se
 
 ## Les deux ensemble
 
-- « Fond », « Barre » ou « Les deux » : vous choisissez, le logiciel s'en souvient
+- Un interrupteur pour le fond, un pour la barre : allumez l'un, l'autre ou les deux, le logiciel s'en souvient
 - Une seule fenêtre de réglages, deux onglets, un même aperçu du bureau ; la vraie barre change en direct
 - Une seule mise à jour, en un clic depuis les réglages ; si elle ne démarre pas, l'ancienne version revient
 - En français, en anglais et en espagnol, selon la langue de Windows
@@ -39,7 +39,7 @@ Dans les réglages, « Ajouter un fond » accepte une simple image. « Copier le
 
 1. Téléchargez `DragonPulseRyujin.exe` et rangez-le où vous voulez.
 2. Double-cliquez : les réglages s'ouvrent. Windows peut afficher un avertissement car l'éditeur est encore récent : « Informations complémentaires », puis « Exécuter quand même ».
-3. Choisissez « Fond », « Barre » ou « Les deux », puis votre thème, et enregistrez.
+3. Allumez le fond, la barre ou les deux, en haut, choisissez votre thème, et enregistrez.
 
 Vous avez déjà DragonPulse ou DragonPulse Barre ? Ryujin retrouve vos thèmes et vos réglages.
 

@@ -20,9 +20,8 @@
 
 | Zona | Para qué sirve |
 |---|---|
-| Fondo, Barra | Las dos pestañas de arriba. Un punto verde indica lo que está en marcha |
 | Vista previa grande | Tu pantalla en pequeño: el fondo, sus ventanas y la barra. Arrastra los círculos para colocar los indicadores, rueda para el tamaño |
-| Fondo, Barra, Ambos | Lo que quieres en pantalla. La elección se conserva en el próximo inicio |
+| Fondo, Barra | Los dos botones de arriba. Haz clic en el nombre para ajustar, en el interruptor para encender o apagar. Enciende uno o ambos y pulsa **Guardar**: la elección se conserva en el próximo inicio |
 | Pantalla 1, Pantalla 2… | Aparece con varias pantallas conectadas: cada una tiene su tema, sus ventanas y su barra |
 | Colocar a pantalla completa | Abre el editor en toda la pantalla |
 | Barra de tareas animada | Indica cómo está ajustada la barra; **Ajustar la barra** abre su pestaña |
