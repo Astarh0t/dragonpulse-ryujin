@@ -86,6 +86,7 @@
   .ecran { border-radius: 14px; box-shadow: 0 0 0 1px var(--trait), 0 50px 120px -40px rgba(63,224,232,.3); width: 100%; }
   .bouton { display: inline-block; margin-top: 1.4rem; padding: .95rem 1.5rem; border-radius: 999px; background: var(--eclair); color: #032328; font: 600 1.1rem/1 var(--titre); text-decoration: none; }
   .bouton:hover { background: #9ff4f8; }
+  .bouton:has(+ .clair) { margin-right: .5rem; } .bouton.clair { background: rgba(3,9,12,.35); color: var(--ecume); box-shadow: inset 0 0 0 1.5px rgba(236,246,247,.45); } .bouton.clair:hover { background: rgba(3,9,12,.35); box-shadow: inset 0 0 0 1.5px var(--eclair); }
 
   /* de tout près */
   .pres { padding-inline: 0; overflow: clip; background: linear-gradient(180deg, transparent, #071419 40%, transparent); }
@@ -215,6 +216,7 @@
   @keyframes pose { from { opacity: 0; transform: translateX(3rem); } }
   .accroche h1 { font-size: clamp(3rem, 5.4vw, 6.4rem); line-height: .96; }
   .habits button { aspect-ratio: 16 / 10; background-position: 50% 24%; }
+  .bouton:has(+ .clair) { margin-right: .5rem; } .bouton.clair { background: rgba(3,9,12,.35); color: var(--ecume); box-shadow: inset 0 0 0 1.5px rgba(236,246,247,.45); } .bouton.clair:hover { background: rgba(3,9,12,.35); box-shadow: inset 0 0 0 1.5px var(--eclair); }
   .boutons { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.2rem; } .precision { color: var(--argent); font-size: .98rem; margin-top: 1rem; }
   #barreb { position: absolute; left: 0; bottom: 0; width: 100%; height: 14%; z-index: 4; pointer-events: none; }
   .serre { padding-top: 1rem; }
@@ -267,8 +269,8 @@
         <div id="parts" role="group" aria-label="Une ou deux barres"><button data-v="une">En une</button><button data-v="deux">En deux</button></div>
       </div>
     </div>
-    <div class="boutons"><a class="bouton" href="https://github.com/Astarh0t/dragonpulse-ryujin/releases/latest/download/DragonPulseRyujin.exe">Télécharger pour Windows</a></div>
-    <div class="precision">Gratuit. Un seul fichier de 12,6 Mo, Windows 10 et 11.</div>
+    <div class="boutons"><a class="bouton" href="https://github.com/Astarh0t/dragonpulse-ryujin/releases/latest/download/DragonPulseRyujin.exe">Télécharger pour Windows</a><a class="bouton clair" href="https://apps.microsoft.com/detail/9NG7JJNN9CD8">Microsoft Store</a></div>
+    <div class="precision">Gratuit, Windows 10 et 11. En un seul fichier de 12,6 Mo, ou depuis le Microsoft Store sous le nom Dragon Pulse : Windows l’installe et le met à jour.</div>
   </div>
 </section>
 
@@ -367,8 +369,8 @@
 <section data-habit="encre-ronin"><div class="large">
   <h2>Trois logiciels, à vous de choisir</h2>
   <div class="famille">
-    <div class="moitie" style="--i:url(images/deux.webp)"><h3>DragonPulse Ryujin</h3><p>Le fond et la barre, un seul programme, une seule fenêtre de réglages, une seule mise à jour.</p><a class="bouton" href="https://github.com/Astarh0t/dragonpulse-ryujin/releases/latest/download/DragonPulseRyujin.exe">Télécharger Ryujin</a></div>
-    <div class="moitie" style="--i:url(images/encre-ronin.webp)"><h3>DragonPulse</h3><p>Le fond d’écran vivant, seul. Il existe aussi <a href="https://apps.microsoft.com/detail/9NG7JJNN9CD8">dans le Microsoft Store</a>.</p><a class="bouton" href="https://astarh0t.github.io/dragonpulse-app/">Voir DragonPulse</a></div>
+    <div class="moitie" style="--i:url(images/deux.webp)"><h3>DragonPulse Ryujin</h3><p>Le fond et la barre, un seul programme, une seule fenêtre de réglages, une seule mise à jour. Dans le <a href="https://apps.microsoft.com/detail/9NG7JJNN9CD8">Microsoft Store</a>, il s’appelle Dragon Pulse.</p><a class="bouton" href="https://github.com/Astarh0t/dragonpulse-ryujin/releases/latest/download/DragonPulseRyujin.exe">Télécharger Ryujin</a></div>
+    <div class="moitie" style="--i:url(images/encre-ronin.webp)"><h3>DragonPulse</h3><p>Le fond d’écran vivant, seul.</p><a class="bouton" href="https://astarh0t.github.io/dragonpulse-app/">Voir DragonPulse</a></div>
     <div class="moitie" style="--i:url(images/dragon-orage.webp)"><h3>DragonPulse Barre</h3><p>La barre des tâches, seule.</p><a class="bouton" href="https://astarh0t.github.io/dragonpulse-barre/">Voir la barre</a></div>
   </div>
   <p class="ensemble">Vous avez déjà l’un des deux ? Ouvrez Ryujin : il retrouve vos thèmes et vos réglages.</p>
@@ -405,7 +407,7 @@
     <p>Dans la tradition japonaise, Ryūjin est le dieu dragon de la mer. Au fond des eaux, dans son palais de corail, il garde deux joyaux : l’un fait monter la marée, l’autre la fait redescendre. À eux deux, ils tiennent tout l’océan.</p>
     <p>Ce logiciel porte son nom : deux joyaux, le fond d’écran et la barre, et tout votre bureau suit le même mouvement.</p>
     <p class="sceau">Une création ASTARHOT. Chaque logiciel porte le nom d’une légende.</p>
-    <a class="bouton" href="https://github.com/Astarh0t/dragonpulse-ryujin/releases/latest/download/DragonPulseRyujin.exe">Télécharger DragonPulse Ryujin</a></div>
+    <a class="bouton" href="https://github.com/Astarh0t/dragonpulse-ryujin/releases/latest/download/DragonPulseRyujin.exe">Télécharger DragonPulse Ryujin</a> <a class="bouton clair" href="https://apps.microsoft.com/detail/9NG7JJNN9CD8">Microsoft Store</a></div>
 </section>
 </main>
 <footer><span>DragonPulse Ryujin by <b>ASTARHOT</b><span id="compte"></span></span><span><a href="https://astarh0t.github.io/dragonpulse-app/">DragonPulse</a> &nbsp; <a href="https://astarh0t.github.io/dragonpulse-barre/">DragonPulse Barre</a> &nbsp; <a href="confidentialite.html">Confidentialité</a> &nbsp; <a href="LICENCE.txt">Conditions d’utilisation</a></span><span>Windows, Microsoft Edge, Paint et Microsoft Store sont des marques de Microsoft, Fences de Stardock. PecoFence appartient à son auteur. Logiciel indépendant, sans lien avec eux.</span></footer>
