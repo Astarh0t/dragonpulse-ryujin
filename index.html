@@ -234,6 +234,7 @@
   .legende h2 { font-size: clamp(2.6rem, 5vw, 4.8rem); } .legende h2 span { display: block; font: 500 clamp(6rem, 13vw, 12.5rem)/1.05 "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", serif; letter-spacing: 0; text-shadow: 0 0 70px rgba(63,224,232,.75); }
   .legende p { margin-top: 1.2rem; font-size: 1.15rem; line-height: 1.6; color: #dbe7ea; text-wrap: pretty; } .legende .sceau { font: 600 1.2rem/1.4 var(--titre); color: var(--eclair); }
   @media (max-width: 62rem) { .duo, .duo.inverse, .bas, .essai { grid-template-columns: minmax(0, 1fr); } .faits { grid-template-columns: 1fr 1fr; } .entete { display: block; } .entete .chapeau { margin-top: .9rem; } .volet { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); } #choix { grid-template-columns: repeat(4, 1fr); } .famille { grid-template-columns: 1fr; } .famille .moitie { min-height: 19rem; } }
+  .vivant { border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 1px rgba(185,203,208,.26); } .vivant video { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; } #creer > .discussion { aspect-ratio: auto; margin-top: clamp(1.4rem, 3vw, 2.6rem); }
   @media (max-width: 46rem) {
     .accueil { max-height: none; } .accueil::after { background: linear-gradient(0deg, var(--nuit) 6%, rgba(2,6,9,.86) 50%, rgba(2,6,9,.12) 78%); }
     .panneaux { display: none; } .accroche { margin-bottom: 0; padding-bottom: 6.6rem; } .accroche h1 { font-size: 3rem; } .segments { gap: .55rem; } .segments button { padding: .5rem .62rem; font-size: .92rem; }
@@ -276,7 +277,7 @@
 </section>
 
 <section id="essai" class="serre" data-habit="cachee">
-  <div class="entete"><h2>Composez votre bureau, ici même</h2><p class="chapeau">Glissez une fenêtre, tirez un coin, changez de thème. Dans le logiciel, c’est exactement ce geste.</p></div>
+  <div class="entete"><h2>Composez votre bureau, ici même</h2><p class="chapeau">Glissez une fenêtre, tirez un coin, éteignez l’horloge. Dans le logiciel, vos fenêtres restent où vous les avez mises, même quand vous changez de thème.</p></div>
   <div class="essai">
     <div class="bureau" id="bureau"><video autoplay muted loop playsinline poster="images/coeur-ia.webp" src="videos/fond-coeur-ia.mp4" aria-hidden="true"></video><canvas id="barreb" aria-hidden="true"></canvas></div>
     <div class="volet">
@@ -350,10 +351,11 @@
       <h3>Avec une simple image</h3><p>Bouton « Ajouter un fond », choisissez une photo ou un dessin. Le logiciel la met à la taille de l’écran, repère ses lumières et les anime.</p>
     </div>
     <div>
-      <div class="discussion"><small style="color:#8fa6ac">Exemple d’échange</small><p class="moi">Voici le kit DragonPulse. Je voudrais un phare dans la tempête, bleu nuit et orange.</p><p>Très bien. Les fenêtres d’infos plutôt à gauche, à droite, ou des deux côtés ?</p><p class="moi">À droite, avec un cadre en laiton.</p><p>C’est prêt : l’image, le cadre, les couleurs et les animations. Ajoutez ces fichiers dans DragonPulse.</p></div>
-      <h3>Avec ChatGPT, Claude ou Gemini</h3><p>Copiez le kit pour IA, ou enregistrez-le en fichier texte, et donnez-le à votre IA. Décrivez votre idée ou joignez votre image. L’IA en comprend l’univers, propose un cadre assorti et prépare le thème. Vous l’ajoutez d’un clic, et la barre en prend aussitôt les couleurs. Un détail à revoir ? « Copier la correction », puis « Coller la réponse ». <a href="guide.html">Voir le guide pas à pas</a>, avec le kit à télécharger.</p>
+      <div class="vivant"><video autoplay muted loop playsinline preload="none" poster="images/guide/renard-bouge.webp" aria-label="Le renard respire, incline la tête et balance la queue"><source src="videos/renard.mp4" type="video/mp4"></video></div>
+      <h3>Avec ChatGPT, Claude ou Gemini</h3><p>Copiez le kit pour IA, ou enregistrez-le en fichier texte, et donnez-le à votre IA. Décrivez votre idée ou joignez votre image. L’IA en comprend l’univers, propose un cadre assorti et peut faire bouger votre personnage : ici, le renard respire et balance la queue. Vous l’ajoutez d’un clic, et la barre en prend aussitôt les couleurs. Un détail à revoir ? « Copier la correction », puis « Coller la réponse ». <a href="guide.html">Voir le guide pas à pas</a>, avec le kit à télécharger.</p>
     </div>
   </div>
+  <div class="discussion"><small style="color:#8fa6ac">Exemple d’échange</small><p class="moi">Voici le kit DragonPulse. Je voudrais un renard dans une forêt de bambous, la nuit.</p><p>Très bien. Les fenêtres d’infos à gauche, à droite, ou des deux côtés ? Et le renard : il bouge vraiment, ou il reste immobile ?</p><p class="moi">À droite, avec un cadre en bambou. Et il bouge.</p><p>C’est prêt : l’image, le cadre, les couleurs et les animations. Ajoutez ces fichiers dans DragonPulse.</p></div>
 </section>
 
 <section data-habit="dragon-orage"><div class="large">
