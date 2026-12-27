@@ -57,6 +57,8 @@ In the editor:
 
 **One bar per screen.** In the **Bar** tab, choose **Screen 2**: **Same as screen 1**, **Off**, or its own settings. Shortcuts stay the same everywhere.
 
+**Just one part.** Next to the preview, choose what the bar shows on that screen: **Everything**, **Programs**, or **Stats and clock**. For example everything on screen 1, and only the stats, small buttons and clock on screen 2.
+
 **With fences on the desktop.** PecoFence fences move beside the bar by themselves. For Stardock Fences, the **Bar** tab tells you which fence is covered: save, then drag it up.
 
 ## The ideal image

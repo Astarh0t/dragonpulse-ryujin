@@ -63,6 +63,8 @@ Coût : environ 1 % d'un cœur du processeur pour 8 à 9 fenêtres.
 
 **Une barre par écran.** Dans l'onglet **Barre**, choisissez **Écran 2** : **Comme l'écran 1**, **Éteinte**, ou ses propres réglages. Les raccourcis restent les mêmes partout.
 
+**Une partie seulement.** À côté de l'aperçu, choisissez ce que montre la barre de cet écran : **Tout**, **Programmes**, ou **Mesures et heure**. Par exemple tout sur l'écran 1, et seulement les mesures, les petits boutons et l'heure sur l'écran 2.
+
 **Avec des cadres sur le bureau.** Ceux de PecoFence se placent tout seuls à côté de la barre. Pour Stardock Fences, l'onglet **Barre** vous dit quel cadre est couvert : enregistrez, puis glissez-le vers le haut.
 
 ## Le format idéal (le plus léger)

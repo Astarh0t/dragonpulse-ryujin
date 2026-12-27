@@ -57,6 +57,8 @@ En el editor:
 
 **Una barra por pantalla.** En la pestaña **Barra**, elige **Pantalla 2**: **Como la pantalla 1**, **Apagada** o sus propios ajustes. Los accesos directos son los mismos en todas.
 
+**Solo una parte.** Junto a la vista previa, elige qué muestra la barra en esa pantalla: **Todo**, **Programas** o **Mediciones y hora**. Por ejemplo, todo en la pantalla 1, y solo las mediciones, los botones pequeños y la hora en la pantalla 2.
+
 **Con marcos en el escritorio.** Los de PecoFence se colocan solos junto a la barra. Con Stardock Fences, la pestaña **Barra** te dice qué marco queda tapado: guarda y arrástralo hacia arriba.
 
 ## La imagen ideal

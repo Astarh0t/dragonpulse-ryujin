@@ -59,7 +59,7 @@ Vous avez déjà DragonPulse ou DragonPulse Barre ? Ryujin retrouve vos thèmes 
 - **Animated taskbar** that takes the frame, colours and font of your wallpaper, shows live PC stats and temperatures, sits next to the Windows taskbar or in its place, on any side, in one or two parts
 - **Wallpaper, bar, or both**: you choose; the real bar changes live while you adjust it
 - **One settings window**, one preview, one-click updates
-- **Multi-monitor**: each screen has its own theme, panels and bar; optional glowing outlines for Stardock Fences and PecoFence
+- **Multi-monitor**: each screen has its own theme, panels and bar (everything, programs only, or stats and clock only); optional glowing outlines for Stardock Fences and PecoFence
 - **Make your own theme** from a single image or with an AI, using the [AI kit](KIT-IA.md) and the [guide](GUIDE-EN.md)
 - In English, French and Spanish; no account, no ads
 
