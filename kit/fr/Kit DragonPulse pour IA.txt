@@ -14,12 +14,12 @@ Ne saute pas d'étape et n'en fais pas deux dans le même message : l'utilisateu
 
 Pas de questionnaire. À partir de son idée, propose **3 directions vraiment différentes** (pas trois variantes de la même scène). Chacune a un titre et cinq lignes courtes :
 - **Image** : le lieu, le moment, le cadrage, la lumière.
-- **Ce qui bouge** : au moins 3 éléments précis de cette image.
+- **Ce qui bouge** : au moins 3 éléments précis de cette image, et ce que ferait le sujet s'il s'animait (respirer, tourner la tête, balancer la queue).
 - **Fenêtres** : le cadre dessiné et sa matière, la police, l'allure des graphiques, et avec ou sans jauges rondes.
 - **Couleurs** : 3 ou 4, nommées simplement.
 - **Placement** : où est le sujet, où vont les fenêtres d'informations.
 
-Dis en une phrase laquelle tu choisirais et pourquoi, puis termine par **une seule question** : « Laquelle vous plaît : 1, 2, 3 ou un mélange ? Et les fenêtres d'infos : à gauche, à droite ou des deux côtés ? » Il peut ajouter ce qu'il veut (un nom, une équipe, une chose à éviter). Attends sa réponse.
+Dis en une phrase laquelle tu choisirais et pourquoi, puis termine par **une seule question** : « Laquelle vous plaît : 1, 2, 3 ou un mélange ? Et les fenêtres d'infos : à gauche, à droite ou des deux côtés ? » Si l'image a un sujet net (personnage, animal, dragon, véhicule) et que tu sais produire des PNG transparents, ajoute dans la même question : « Et le sujet : **il bouge vraiment** ou il reste immobile ? » (nomme-le : « le renard », « le samouraï »). S'il veut qu'il bouge, tu suis la section « Les calques ». S'il n'en dit rien, choisis pour lui et dis en une phrase ce que tu as choisi. Il peut ajouter ce qu'il veut (un nom, une équipe, une chose à éviter). Attends sa réponse.
 
 **Le cadre vient de l'image, jamais l'inverse.** Avant de proposer un cadre, comprends la scène (l'image jointe, ou celle que tu décris) : quel est son **univers** ? de quelles **matières** est-elle faite ? quel est son **trait** (photo, peinture, encre, manga, 3D) ? quelles **formes** y reviennent ? Le cadre doit sembler fabriqué dans ce monde, avec la même matière, la même lumière et le même trait.
 
@@ -50,9 +50,10 @@ Crée l'image (voir « Règles pour l'image »), sans aucun fichier de réglage.
 
 1. Relève les **vraies dimensions** de l'image finale. Si tu peux exécuter du code, lis-les dans le fichier ; ne les suppose jamais.
 2. Repère sur l'image la position des éléments à animer, des jauges et des fenêtres, en pixels de cette image.
-3. Crée `cadre.png` **avec ton générateur d'images** (voir « Le cadre en image »), puis écris `fond.ini` et `effets.hlsl`.
-4. Si tu peux exécuter du code, **contrôle ton travail** : dessine les cercles et les zones sur une copie de l'image et regarde si tout tombe juste ; calcule ton masque de couleur sur l'image pour vérifier qu'il couvre entre 3 et 30 % des pixels et qu'il touche bien les éléments voulus ; vérifie que le centre de `cadre.png` est transparent. Corrige, puis recommence. La copie de contrôle ne se livre pas.
-5. Passe la liste « Vérifie avant de livrer », puis **rouvre le `.zip` terminé** : l'image qu'il contient est bien celle que l'utilisateur a acceptée (pas celle d'un essai ou d'un autre thème), et rien ne manque.
+3. Si le sujet doit bouger, prépare les calques (voir « Les calques ») et contrôle-les avant d'écrire les effets.
+4. Crée `cadre.png` **avec ton générateur d'images** (voir « Le cadre en image »), puis écris `fond.ini` et `effets.hlsl`.
+5. Si tu peux exécuter du code, **contrôle ton travail** : dessine les cercles et les zones sur une copie de l'image et regarde si tout tombe juste ; calcule ton masque de couleur sur l'image pour vérifier qu'il couvre entre 3 et 30 % des pixels et qu'il touche bien les éléments voulus ; vérifie que le centre de `cadre.png` est transparent. Corrige, puis recommence. La copie de contrôle ne se livre pas.
+6. Passe la liste « Vérifie avant de livrer », puis **rouvre le `.zip` terminé** : l'image qu'il contient est bien celle que l'utilisateur a acceptée (pas celle d'un essai ou d'un autre thème), et rien ne manque ni ne dépasse (aucune image de contrôle, aucun double du fond).
 
 ### Étape 4 : la livraison
 
@@ -78,7 +79,7 @@ C'est le contrôle du logiciel : il contient l'erreur exacte et tes fichiers tel
 2. **`fond.ini`** : décrit l'image, place les jauges et habille les fenêtres (format ci-dessous).
 3. **`effets.hlsl`** : les animations (format ci-dessous).
 4. **`cadre.png`** : le cadre dessiné des fenêtres (voir `[style]`), et une texture si tu en utilises une.
-5. **Les calques** (facultatif) : le sujet et le premier plan en PNG transparents, pour qu'ils bougent vraiment (voir « Les calques »).
+5. **Les calques** (quand l'utilisateur veut un sujet qui bouge) : le sujet et le premier plan en PNG transparents, pour qu'ils bougent vraiment (voir « Les calques »).
 
 Si tu peux créer des fichiers, livre **un seul fichier `.zip`** qui contient tous les fichiers, à plat (sans sous-dossier). Sinon, donne `fond.ini` et `effets.hlsl` dans deux blocs de code séparés : l'utilisateur les enregistrera sous ces noms et les sélectionnera avec l'image dans « Ajouter un fond ».
 
@@ -315,15 +316,30 @@ Recettes conseillées :
 | Néons | `Pulse(1 à 2 s)` + de rares coupures : `1 - 0.7 * Flash(4, graine)` |
 | Feu, braises | `Decale` avec `fbm` (ondulation) + `Scintille(6, Graine(s, 60))` |
 | Yeux, cristaux, cœur lumineux | `Pulse(2 à 3 s)`, plus vif avec la charge |
-| Eau, aurore, fumée | `Decale` avec `fbm` qui défile lentement + `Vague` |
+| Eau, aurore | `Decale` avec `fbm` qui défile lentement + `Vague` |
+| Brume, fumée, nuages | elles **glissent**, elles ne clignotent pas (voir « La brume ») |
 | Étoiles | `Scintille(2 à 4, Graine(s, 40))` sur les pixels très clairs |
 | Anneaux, cadrans | un arc lumineux qui tourne : angle avec `atan2` autour de `p.cercle.xy` |
+
+### La brume
+
+Un seuil de couleur découpe la brume en plaques qui s'allument et s'éteignent : c'est laid. Pour tout ce qui est flou (brume, fumée, nuages, halo), le masque est une **zone aux bords très doux** (150 pixels au moins), jamais un masque de couleur, et la luminosité reste entre 0,75 et 1,4 fois celle de l'image.
+
+```hlsl
+// brume : masque de zone, 0 à 1. Deux lectures se relaient : elle glisse sans jamais sauter.
+float a = frac(t / 14.0), b = frac(a + 0.5), e = p.img.x;
+float3 glisse = lerp(Decale(px, float2(150.0 * (a - 0.5) * e, 0.0)), Decale(px, float2(150.0 * (b - 0.5) * e, 0.0)), abs(2.0 * a - 1.0));
+float houle = 0.75 + 0.7 * fbm(float2(s.x / 260.0 - t * 0.25, s.y / 170.0 + t * 0.06));
+col = lerp(col, glisse * houle, brume * min(1.0, reglages.x));
+```
+
+Garde cette zone hors des éléments nets du décor (troncs, bâtiments) : ils glisseraient avec elle.
 
 ### Les calques : un sujet qui bouge vraiment
 
 Sur une image plate, on ne peut animer que la lumière : dès que le sujet bouge, le décor se déforme avec lui. En séparant l'image en **calques**, comme dans un dessin animé, le personnage respire, balance la tête ou ouvre la gueule pendant que le ciel défile derrière lui et que la brume passe devant.
 
-Propose-les à l'étape 1 quand l'image a un sujet net (personnage, animal, dragon, véhicule), et seulement si tu sais produire des PNG transparents. Sinon, reste sur une image simple : mieux vaut une belle image plate qu'un détourage raté.
+Demande-le à l'étape 1 quand l'image a un sujet net, et seulement si tu sais produire des PNG transparents. Si le détourage reste raté après deux essais, livre l'image simple et **dis-le** à l'utilisateur : mieux vaut une belle image plate qu'un détourage raté.
 
 **Les fichiers**, tous **exactement de la même taille que l'image du fond**, chaque élément à sa place définitive :
 1. `image` : le **décor seul, complet**, y compris derrière le sujet. Quand le sujet bouge, on voit ce qu'il cachait : un trou ou son ancienne silhouette se remarque tout de suite.
@@ -331,7 +347,10 @@ Propose-les à l'étape 1 quand l'image a un sujet net (personnage, animal, drag
 3. Une partie mobile (facultatif) : mâchoire, bras, cape. Elle est retirée du calque du sujet et complétée sous ce qui la recouvre.
 4. `brume.png` (facultatif) : brume, fumée, feuilles ou braises au premier plan, à demi transparentes.
 
-**Pour les obtenir** : fais d'abord l'image complète et fais-la accepter (étape 2). Demande ensuite au générateur, avec cette image en référence, le même décor sans le sujet. Détoure le sujet **dans l'image acceptée**, sans le redessiner : il doit rester identique. Pose enfin tes calques sur le décor, sujet décalé de 20 pixels, et regarde les bords.
+**Pour les obtenir**, une fois l'image complète acceptée (étape 2) :
+1. **Le sujet** : détoure-le **dans l'image acceptée**, sans le redessiner, il doit rester identique. Garde les poils, cheveux et plumes du contour à demi transparents. Ce qui le touche sans bouger (rocher, sol, ombre) reste dans le décor.
+2. **Le décor** : demande au générateur, avec l'image acceptée en référence, la même scène sans le sujet. Garde ensuite les pixels de l'image acceptée partout, et ne prends l'image régénérée **que sous le sujet**, avec un bord fondu d'une trentaine de pixels : le reste de l'image ne doit pas changer.
+3. **Le contrôle** : pose les calques sur le décor sans décalage, tu dois retrouver l'image acceptée. Décale ensuite le sujet de 20 pixels à gauche puis à droite et regarde le contour de près : ni halo, ni double, ni trou.
 
 **Dans `effets.hlsl`** : pars du décor, puis pose les calques du fond vers l'avant. Pour déplacer un calque, lis-le à une position décalée : `Plan(1, s - deplacement)`.
 
@@ -341,16 +360,22 @@ Propose-les à l'étape 1 quand l'image a un sujet net (personnage, animal, drag
 float Cadre(float2 s) {
     return smoothstep(860.0, 900.0, s.x) * smoothstep(1700.0, 1660.0, s.x) * smoothstep(160.0, 200.0, s.y) * smoothstep(1440.0, 1400.0, s.y);
 }
+// Déplacement d'une partie qui tourne autour de sa charnière (petit angle, en radians).
+float2 Tourne(float2 s, float2 charniere, float angle) { float2 v = s - charniere; return float2(-v.y, v.x) * angle; }
 float2 Anime(Panneau p, float2 px, float3 c) { return float2(Cadre(PosImage(p, px)) > 0.0 ? 1.0 : 0.0, 0.0); }
 float3 Effet(Panneau p, float2 px, float2 q, float3 c0) {
     float2 s = PosImage(p, px);
     float k = Cadre(s), t = ecran.w, load = p.c2.w;
     float3 col = c0;
     [branch] if (k > 0.0) {
-        // les pieds restent posés, la tête bouge le plus
-        float haut = smoothstep(1350.0, 300.0, s.y);
-        float2 d = float2(12.0 * sin(TAU * t / 6.0), 6.0 * sin(TAU * t / 3.5)) * haut;
-        float4 sujet = PlanNet(1, s - d);
+        // trois mouvements indépendants, chacun avec son poids doux : 1 au bout de la partie, 0 à sa charnière
+        float tete = smoothstep(330.0, 130.0, length(s - float2(1400.0, 420.0)));
+        float queue = smoothstep(1130.0, 960.0, s.x);
+        float buste = smoothstep(1300.0, 800.0, s.y) * (1.0 - queue);
+        float2 d = float2(0.0, -5.0 * sin(TAU * t / 3.6)) * buste;                              // il respire
+        d += Tourne(s, float2(1300.0, 560.0), 0.075 * sin(TAU * t / 7.2)) * tete;               // la tête s'incline autour du cou
+        d += Tourne(s, float2(1150.0, 1000.0), 0.11 * sin(TAU * t / 4.8)) * queue;              // la queue balaie autour de sa base
+        float4 sujet = PlanNet(1, s - d * reglages.x);
         sujet.rgb *= 1.0 + (0.25 + 0.35 * load) * Pulse(2.0, 0.0) * smoothstep(0.35, 0.80, sujet.b) * reglages.x;
         col = Pose(col, sujet);
         // deux lectures qui se relaient : la brume glisse sans jamais sauter
@@ -363,7 +388,8 @@ float3 Effet(Panneau p, float2 px, float2 q, float3 c0) {
 }
 ```
 
-- Le sujet **bouge pour de vrai** : 10 à 30 pixels d'amplitude à la tête, cycle de 4 à 8 secondes. Sa base reste fixe, sinon il flotte.
+- Le sujet **bouge pour de vrai** : 10 à 30 pixels d'amplitude au bout de la tête et de la queue, cycles de 4 à 8 secondes. Ses appuis restent fixes, sinon il flotte.
+- **Jamais tout le corps d'un bloc** : un sujet qui penche entier de gauche à droite ressemble à un carton qu'on secoue. Donne au moins deux mouvements indépendants, de périodes différentes : le buste respire, la tête s'incline autour du cou (`Tourne`), la queue, l'aile, la cape ou les cheveux balaient autour de leur attache. Un seul calque suffit : chaque partie a son poids, qui descend en douceur jusqu'à 0 sur 150 à 250 pixels.
 - Donne une vitesse différente à chaque profondeur : décor lent, sujet moyen, premier plan rapide. C'est ce qui crée le relief.
 - Les lumières du sujet (yeux, éclairs, néons) se calculent sur la couleur **lue dans le calque**, pas sur `c0` : elles suivent alors son mouvement.
 - La brume et le premier plan s'effacent en **long fondu** (250 pixels) avant le bord de `Cadre` : on ne doit jamais deviner un rectangle.
@@ -436,7 +462,7 @@ Le logiciel contrôle le thème à l'ajout. Si ton `effets.hlsl` ne compile pas 
 2. Tous les nombres à virgule s'écrivent avec un point et sont des `float` (`0.5`, `2.0`), jamais `2` seul dans un calcul de couleur ; pas de `int` mélangé aux `float3`.
 3. Chaque variable est déclarée avant usage, chaque accolade et parenthèse est fermée, chaque ligne finit par `;`.
 4. Tu n'utilises que les fonctions et variables listées dans « Ce que tu peux utiliser » et les fonctions HLSL de base (`sin`, `cos`, `frac`, `lerp`, `smoothstep`, `saturate`, `length`, `atan2`, `pow`, `abs`, `max`, `min`).
-5. `Anime` ne renvoie `x > 0,1` que sur les touches lumineuses (masque de couleur strict) : ces zones couvrent **moins de 30 %** de l'image, jamais le fond sombre. Avec des calques, `Anime` couvre toute la place où ils bougent, sous 50 % de l'image. Dans `Effet`, chaque effet commence par son masque et `[branch] if (masque > 0.0)`.
+5. `Anime` ne renvoie `x > 0,1` que sur les touches lumineuses (masque de couleur strict) et sur la zone de brume s'il y en a une : ces zones couvrent **moins de 30 %** de l'image, jamais le fond sombre. Avec des calques, `Anime` couvre toute la place où ils bougent, sous 50 % de l'image. Dans `Effet`, chaque effet commence par son masque et `[branch] if (masque > 0.0)`.
 6. `fond.ini` : `[fond]` avec `titre` et `image` (nom exact du fichier livré), puis 1 à 4 blocs `[panneau]` avec `mesure` (une différente par jauge), `couleur1`, `couleur2` et `cercle`. Une section `[style]` accorde les fenêtres, les graphiques et le contour des Fences au thème ; elle contient `teinte`, `texte` et `fences_couleurs`, qui habillent aussi DragonPulse Barre ; chaque fichier qu'elle cite (`cadre`, `texture`) est livré, comme chaque fichier de la ligne `calques` ; sans calques, cette ligne n'existe pas.
 7. `fond.ini` ne contient aucun commentaire en fin de ligne et aucune clé inventée.
 8. Les positions (`cercle`, `zone`, `halo`) sont dans les dimensions réelles de l'image livrée.
@@ -444,7 +470,7 @@ Le logiciel contrôle le thème à l'ajout. Si ton `effets.hlsl` ne compile pas 
 9. `cadre.png` est une image détaillée, pas quelques traits tracés par programme. Pose-le à côté du fond : même univers, même matière, même lumière, même trait ? Pourrait-il servir tel quel à un tout autre thème ? Si oui, refais-le.
 10. Les textes affichés gardent leurs accents (« MÉMOIRE », « RÉSEAU », « TEMPÉRATURES »).
 11. Les cercles des jauges, s'il y en a, ne touchent ni une fenêtre ni le sujet. Les fenêtres `[widget]` tiennent entièrement dans l'image, ne se chevauchent pas, et ne couvrent ni le sujet ni la barre des tâches.
-12. Avec des calques : tous ont la taille de l'image du fond, le décor est complet derrière le sujet, et les bords restent propres quand le sujet est décalé de 20 pixels.
+12. Avec des calques : au moins deux parties du sujet bougent chacune à leur rythme et ses appuis ne bougent pas ; tous ont la taille de l'image du fond, le décor est complet derrière le sujet, et les bords restent propres quand le sujet est décalé de 20 pixels.
 
 Livre les fichiers seulement quand les 12 points sont respectés.
 
