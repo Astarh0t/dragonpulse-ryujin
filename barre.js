@@ -1,9 +1,9 @@
 /* La barre de la page : mêmes calculs et même dessin que DragonPulse Barre (barre/src/dessin.rs), portés en canvas. */
 const HABITS = {
-  'coeur-ia': {nom: 'Cœur d’IA', a: '#2fe6f0', b: '#a47bff', t: '#03080d', x: '#eafcff', c: 12, police: 0, cadre: [135, 64]},
-  'encre-ronin': {nom: 'Encre du rônin', a: '#f2f2f2', b: '#e01824', t: '#060606', x: '#ffffff', c: 12, police: 1, cadre: [225, 74]},
-  'dragon-orage': {nom: 'Dragon d’orage', a: '#2fdbe3', b: '#d8fbff', t: '#030d14', x: '#eafdff', c: 14, police: 1, cadre: [125, 42]},
-  'system-compromised': {nom: 'System Compromised', a: '#14f056', b: '#7dffa6', t: '#020c09', x: '#e0ffec', c: 18, police: 1, cadre: [134, 33]},
+  'coeur-ia': {nom: 'Cœur d’IA', a: '#2fe6f0', b: '#a47bff', t: '#03080d', x: '#eafcff', c: 12, police: 0, cadre: [135, 64, 0.46]},
+  'encre-ronin': {nom: 'Encre du rônin', a: '#f2f2f2', b: '#e01824', t: '#060606', x: '#ffffff', c: 12, police: 1, cadre: [225, 74, 0.46]},
+  'dragon-orage': {nom: 'Dragon d’orage', a: '#2fdbe3', b: '#d8fbff', t: '#030d14', x: '#eafdff', c: 14, police: 1, cadre: [125, 42, 0.5]},
+  'system-compromised': {nom: 'System Compromised', a: '#14f056', b: '#7dffa6', t: '#020c09', x: '#e0ffec', c: 18, police: 1, cadre: [134, 33, 0.21]},
   'verre-glace': {nom: 'Verre glacé', a: '#1C7FB8', b: '#3FB4DE', t: '#CFE6F2', x: '#08202E', c: 20, police: 0},
   'verre-clair': {nom: 'Verre clair', a: '#0A6CFF', b: '#6A5CFF', t: '#F1F3F7', x: '#16181D', c: 20, police: 0},
   'verre-sombre': {nom: 'Verre sombre', a: '#9FC2FF', b: '#E8F0FF', t: '#14161B', x: '#F5F6FA', c: 20, police: 0},
@@ -74,7 +74,7 @@ class Barre {
     c.translate(...{bas: [0, sortie], haut: [0, -sortie], gauche: [-sortie, 0], droite: [sortie, 0]}[this.o.bord]);
     const q = this.cote(p.corps[0], m, p.corps[1], m + p.ep), clair = mel(h.t, h.a, .13); this.corps = q;
     if (h.cadre) {
-      const md = Math.min(h.cadre[1] * e * .62, p.ep * .46), i = md * .26, b = [q[0] + i, q[1] + i, q[2] - 2 * i, q[3] - 2 * i];
+      const md = Math.min(h.cadre[1] * e * .62, p.ep * .46, p.pad * .85 / h.cadre[2]), i = md * .26, b = [q[0] + i, q[1] + i, q[2] - 2 * i, q[3] - 2 * i];
       rr(b, 3 * e, deg(b, css(clair, op), css(h.t, op))); if (h.im) this.neuf(c, h.im, q, h.cadre[0] * h.im.width / 1024, md);
     } else {
       const ray = Math.min(h.c * e, p.ep / 2), i = 2 * e, b = [q[0] + i, q[1] + i, q[2] - 2 * i, (this.vert ? q[3] : q[3] / 2) - i];

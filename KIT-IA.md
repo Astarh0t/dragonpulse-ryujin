@@ -78,6 +78,7 @@ C'est le contrôle du logiciel : il contient l'erreur exacte et tes fichiers tel
 2. **`fond.ini`** : décrit l'image, place les jauges et habille les fenêtres (format ci-dessous).
 3. **`effets.hlsl`** : les animations (format ci-dessous).
 4. **`cadre.png`** : le cadre dessiné des fenêtres (voir `[style]`), et une texture si tu en utilises une.
+5. **Les calques** (facultatif) : le sujet et le premier plan en PNG transparents, pour qu'ils bougent vraiment (voir « Les calques »).
 
 Si tu peux créer des fichiers, livre **un seul fichier `.zip`** qui contient tous les fichiers, à plat (sans sous-dossier). Sinon, donne `fond.ini` et `effets.hlsl` dans deux blocs de code séparés : l'utilisateur les enregistrera sous ces noms et les sélectionnera avec l'image dans « Ajouter un fond ».
 
@@ -99,6 +100,7 @@ L'image est affichée en plein écran, centrée et recadrée si les proportions 
 titre = Nom du fond
 auteur = Pseudo             ; facultatif : le nom que l'utilisateur veut voir affiché ; retire la ligne s'il n'en donne pas
 image = fond.jpg            ; le nom exact du fichier image
+calques = sujet.png, brume.png   ; facultatif : 4 images transparentes au plus, posées par effets.hlsl (voir « Les calques ») ; retire la ligne sans calques
 occultation = non           ; oui : les parties claires de l'image passent devant les jauges
 intensite = 100             ; force des effets, 0 à 200 (reglages.x vaut 1,0 à 100)
 etoiles = 30                ; petits points scintillants répartis au hasard, 0 à 200
@@ -219,7 +221,8 @@ Ensuite, recadre au ras du motif s'il reste du noir autour, et mesure `marge` : 
 - Le motif fait le **tour** de l'image ; le centre est vide (transparent).
 - Le logiciel découpe l'image en 9 morceaux : les 4 coins (carrés de `marge` pixels) restent intacts, les bords s'étirent. Mets donc les ornements dans les coins et des bords **réguliers** (qui supportent l'étirement), d'épaisseur à peu près égale à `marge`.
 - Les bords doivent aussi pouvoir **se répéter** : DragonPulse les étire, DragonPulse Barre les met bout à bout le long de la barre. Le début et la fin de chaque bord se raccordent donc sans coupure visible, et les quatre bords ont la même épaisseur.
-- Le motif reste lisible **en petit** : sur la barre, le cadre est affiché environ un tiers plus fin que sur les fenêtres.
+- Le motif reste lisible **en petit** : sur la barre, DragonPulse affiche le cadre plus fin que sur les fenêtres, pour qu'il ne touche pas les icônes.
+- **Cadre chargé ou épais ? Ajoute `cadre-barre.png`** : une version légère réservée à la barre, prise toute seule si elle est dans le dossier du thème (rien à écrire dans `fond.ini`). PNG carré de 640 px, même univers que `cadre.png`, mais des bords réduits à un **filet droit et calme** (3 à 4 % de la largeur, sans motif répété) et un petit ornement dans chaque coin (10 % de la largeur au plus). Le motif touche les quatre bords de l'image, le centre est vide.
 - `épaisseur affichée` : 30 à 60 pixels de l'image du fond. Le contenu de la fenêtre se place automatiquement à l'intérieur du cadre.
 - Livre `cadre.png` (et `texture` si tu en utilises une) avec les autres fichiers, dans le même dossier ou le même `.zip`.
 
@@ -232,10 +235,10 @@ La barre lit le même `fond.ini`, sans rien d'autre à écrire :
 | `[style]` `fences_couleurs` | la première couleur sert aux lueurs, aux mesures et aux repères des fenêtres ouvertes, la deuxième aux accents ; sans cette ligne, la barre prend `couleur1` de la première jauge |
 | `[style]` `teinte` et `texte` | fond de la barre, heure et textes |
 | `[style]` `police` et `coins` | écriture, arrondi quand la barre est sans cadre |
-| `[style]` `cadre` | cadre autour de la barre ; s'il n'y en a pas, un simple trait lumineux |
+| `[style]` `cadre` | cadre autour de la barre, affiché plus fin, ou `cadre-barre.png` si le thème en a un ; sans `cadre`, un simple trait lumineux |
 | `[fond]` `titre` | nom du thème dans ses réglages |
 
-Écris donc **toujours** `fences_couleurs`, `teinte` et `texte`, même si l'utilisateur ne range pas ses icônes dans des cadres (mets alors `fences = aucun`). `texte` doit rester très lisible sur `teinte` : clair sur sombre, ou l'inverse. N'invente ni fichier ni section `[barre]` : elle ne serait pas lue.
+Écris donc **toujours** `fences_couleurs`, `teinte` et `texte`, même si l'utilisateur ne range pas ses icônes dans des cadres (mets alors `fences = aucun`). `texte` doit rester très lisible sur `teinte` : clair sur sombre, ou l'inverse. N'invente pas de section `[barre]` : elle ne serait pas lue. Le seul fichier propre à la barre est `cadre-barre.png`, facultatif.
 
 ## `effets.hlsl`
 
@@ -275,6 +278,9 @@ float3 Effet(Panneau p, float2 px, float2 q, float3 c0);
 | `Decale(px, d)` | couleur de l'image à `px + d` (pour onduler, déformer) |
 | `Dessin.Load(int3(int2(px), 0))` | couleur de l'image à un pixel (`.rgb`) |
 | `TAU` | 2π |
+| `Plan(n, s)` | calque `n` (1 à 4, dans l'ordre de `calques`) au point `s` de l'image : `.rgb` et `.a`, transparent hors du calque |
+| `PlanNet(n, s)` | pareil, mais les détails restent nets quand le calque bouge : pour le sujet seulement (5 fois plus coûteux) |
+| `Pose(fond, calque)` | pose un calque sur une couleur et renvoie la nouvelle couleur |
 | `PosImage(p, px)` | position du pixel **dans l'image livrée**, en pixels : c'est elle qu'on compare aux coordonnées que tu as repérées sur l'image |
 | `Pulse(periode, phase)` | battement doux de 0 à 1 (période en secondes) |
 | `Scintille(vitesse, graine)` | scintillement **irrégulier** de 0 à 1 ; vitesse = changements par seconde (néon qui grésille, foudre, braise) |
@@ -287,6 +293,7 @@ Pour convertir une position de l'image en pixels écran : `p.geo.zw + pos_image 
 ### Contraintes de performance
 
 - Commence chaque effet par un masque de couleur et `[branch] if (masque > 0.0) { ... }` : les pixels hors masque doivent sortir tout de suite.
+- Avec des calques : un seul `PlanNet` par pixel, pour le sujet ; `Plan` pour tout le reste.
 - Pas de boucle de plus de 8 tours, pas de tableau, pas de récursion.
 - Au maximum 4 appels à `fbm` ou `Decale` par pixel.
 - Pas d'animation lente au point d'être invisible : voir ci-dessous.
@@ -311,6 +318,58 @@ Recettes conseillées :
 | Eau, aurore, fumée | `Decale` avec `fbm` qui défile lentement + `Vague` |
 | Étoiles | `Scintille(2 à 4, Graine(s, 40))` sur les pixels très clairs |
 | Anneaux, cadrans | un arc lumineux qui tourne : angle avec `atan2` autour de `p.cercle.xy` |
+
+### Les calques : un sujet qui bouge vraiment
+
+Sur une image plate, on ne peut animer que la lumière : dès que le sujet bouge, le décor se déforme avec lui. En séparant l'image en **calques**, comme dans un dessin animé, le personnage respire, balance la tête ou ouvre la gueule pendant que le ciel défile derrière lui et que la brume passe devant.
+
+Propose-les à l'étape 1 quand l'image a un sujet net (personnage, animal, dragon, véhicule), et seulement si tu sais produire des PNG transparents. Sinon, reste sur une image simple : mieux vaut une belle image plate qu'un détourage raté.
+
+**Les fichiers**, tous **exactement de la même taille que l'image du fond**, chaque élément à sa place définitive :
+1. `image` : le **décor seul, complet**, y compris derrière le sujet. Quand le sujet bouge, on voit ce qu'il cachait : un trou ou son ancienne silhouette se remarque tout de suite.
+2. `sujet.png` : le sujet entier, fond transparent (canal alpha), bords doux, sans liseré noir ni blanc.
+3. Une partie mobile (facultatif) : mâchoire, bras, cape. Elle est retirée du calque du sujet et complétée sous ce qui la recouvre.
+4. `brume.png` (facultatif) : brume, fumée, feuilles ou braises au premier plan, à demi transparentes.
+
+**Pour les obtenir** : fais d'abord l'image complète et fais-la accepter (étape 2). Demande ensuite au générateur, avec cette image en référence, le même décor sans le sujet. Détoure le sujet **dans l'image acceptée**, sans le redessiner : il doit rester identique. Pose enfin tes calques sur le décor, sujet décalé de 20 pixels, et regarde les bords.
+
+**Dans `effets.hlsl`** : pars du décor, puis pose les calques du fond vers l'avant. Pour déplacer un calque, lis-le à une position décalée : `Plan(1, s - deplacement)`.
+
+```hlsl
+// Sujet (calque 1) qui respire et se balance, brume (calque 2) qui passe devant lui.
+// Cadre : le rectangle où tout cela bouge, en pixels de l'image, avec 40 pixels de marge autour du sujet.
+float Cadre(float2 s) {
+    return smoothstep(860.0, 900.0, s.x) * smoothstep(1700.0, 1660.0, s.x) * smoothstep(160.0, 200.0, s.y) * smoothstep(1440.0, 1400.0, s.y);
+}
+float2 Anime(Panneau p, float2 px, float3 c) { return float2(Cadre(PosImage(p, px)) > 0.0 ? 1.0 : 0.0, 0.0); }
+float3 Effet(Panneau p, float2 px, float2 q, float3 c0) {
+    float2 s = PosImage(p, px);
+    float k = Cadre(s), t = ecran.w, load = p.c2.w;
+    float3 col = c0;
+    [branch] if (k > 0.0) {
+        // les pieds restent posés, la tête bouge le plus
+        float haut = smoothstep(1350.0, 300.0, s.y);
+        float2 d = float2(12.0 * sin(TAU * t / 6.0), 6.0 * sin(TAU * t / 3.5)) * haut;
+        float4 sujet = PlanNet(1, s - d);
+        sujet.rgb *= 1.0 + (0.25 + 0.35 * load) * Pulse(2.0, 0.0) * smoothstep(0.35, 0.80, sujet.b) * reglages.x;
+        col = Pose(col, sujet);
+        // deux lectures qui se relaient : la brume glisse sans jamais sauter
+        float a = frac(t / 16.0), b = frac(a + 0.5);
+        float4 brume = lerp(Plan(2, s - float2(160.0 * (a - 0.5), 0.0)), Plan(2, s - float2(160.0 * (b - 0.5), 0.0)), abs(2.0 * a - 1.0));
+        float fondu = smoothstep(880.0, 1130.0, s.x) * smoothstep(1680.0, 1430.0, s.x) * smoothstep(1410.0, 1330.0, s.y);
+        col = Pose(col, brume * 0.8 * fondu);
+    }
+    return col;
+}
+```
+
+- Le sujet **bouge pour de vrai** : 10 à 30 pixels d'amplitude à la tête, cycle de 4 à 8 secondes. Sa base reste fixe, sinon il flotte.
+- Donne une vitesse différente à chaque profondeur : décor lent, sujet moyen, premier plan rapide. C'est ce qui crée le relief.
+- Les lumières du sujet (yeux, éclairs, néons) se calculent sur la couleur **lue dans le calque**, pas sur `c0` : elles suivent alors son mouvement.
+- La brume et le premier plan s'effacent en **long fondu** (250 pixels) avant le bord de `Cadre` : on ne doit jamais deviner un rectangle.
+- Une partie mobile tourne autour de sa charnière, et se pose avant ou après le sujet selon ce qui la recouvre.
+- Un temps fort toutes les 10 à 20 secondes (rugissement, éclair, coup de vent) fait plus d'effet qu'une agitation continue.
+- `Anime` couvre ici **toute la place où un calque passe**, marge comprise, et non un masque de couleur : c'est l'exception à la règle. Reste sous **50 % de l'écran** en tout, et n'anime pas ce qui se trouve sous les fenêtres.
 
 ### Exemple : foudre qui grésille et éclate
 
@@ -377,13 +436,14 @@ Le logiciel contrôle le thème à l'ajout. Si ton `effets.hlsl` ne compile pas 
 2. Tous les nombres à virgule s'écrivent avec un point et sont des `float` (`0.5`, `2.0`), jamais `2` seul dans un calcul de couleur ; pas de `int` mélangé aux `float3`.
 3. Chaque variable est déclarée avant usage, chaque accolade et parenthèse est fermée, chaque ligne finit par `;`.
 4. Tu n'utilises que les fonctions et variables listées dans « Ce que tu peux utiliser » et les fonctions HLSL de base (`sin`, `cos`, `frac`, `lerp`, `smoothstep`, `saturate`, `length`, `atan2`, `pow`, `abs`, `max`, `min`).
-5. `Anime` ne renvoie `x > 0,1` que sur les touches lumineuses (masque de couleur strict) : ces zones couvrent **moins de 30 %** de l'image, jamais le fond sombre. Dans `Effet`, chaque effet commence par son masque et `[branch] if (masque > 0.0)`.
-6. `fond.ini` : `[fond]` avec `titre` et `image` (nom exact du fichier livré), puis 1 à 4 blocs `[panneau]` avec `mesure` (une différente par jauge), `couleur1`, `couleur2` et `cercle`. Une section `[style]` accorde les fenêtres, les graphiques et le contour des Fences au thème ; elle contient `teinte`, `texte` et `fences_couleurs`, qui habillent aussi DragonPulse Barre ; chaque fichier qu'elle cite (`cadre`, `texture`) est livré.
+5. `Anime` ne renvoie `x > 0,1` que sur les touches lumineuses (masque de couleur strict) : ces zones couvrent **moins de 30 %** de l'image, jamais le fond sombre. Avec des calques, `Anime` couvre toute la place où ils bougent, sous 50 % de l'image. Dans `Effet`, chaque effet commence par son masque et `[branch] if (masque > 0.0)`.
+6. `fond.ini` : `[fond]` avec `titre` et `image` (nom exact du fichier livré), puis 1 à 4 blocs `[panneau]` avec `mesure` (une différente par jauge), `couleur1`, `couleur2` et `cercle`. Une section `[style]` accorde les fenêtres, les graphiques et le contour des Fences au thème ; elle contient `teinte`, `texte` et `fences_couleurs`, qui habillent aussi DragonPulse Barre ; chaque fichier qu'elle cite (`cadre`, `texture`) est livré, comme chaque fichier de la ligne `calques` ; sans calques, cette ligne n'existe pas.
 7. `fond.ini` ne contient aucun commentaire en fin de ligne et aucune clé inventée.
 8. Les positions (`cercle`, `zone`, `halo`) sont dans les dimensions réelles de l'image livrée.
 
 9. `cadre.png` est une image détaillée, pas quelques traits tracés par programme. Pose-le à côté du fond : même univers, même matière, même lumière, même trait ? Pourrait-il servir tel quel à un tout autre thème ? Si oui, refais-le.
 10. Les textes affichés gardent leurs accents (« MÉMOIRE », « RÉSEAU », « TEMPÉRATURES »).
 11. Les cercles des jauges, s'il y en a, ne touchent ni une fenêtre ni le sujet. Les fenêtres `[widget]` tiennent entièrement dans l'image, ne se chevauchent pas, et ne couvrent ni le sujet ni la barre des tâches.
+12. Avec des calques : tous ont la taille de l'image du fond, le décor est complet derrière le sujet, et les bords restent propres quand le sujet est décalé de 20 pixels.
 
-Livre les fichiers seulement quand les 11 points sont respectés.
+Livre les fichiers seulement quand les 12 points sont respectés.

@@ -22,9 +22,10 @@
 |---|---|
 | Background, Bar | The two tabs at the top. A green dot shows what is running |
 | Large preview | Your screen in small: the background, its panels and the bar. Drag the circles to place the gauges, wheel to resize |
-| Screen 1, Screen 2… | Shown when several screens are plugged in: each one has its own theme and panels |
+| Background, Bar, Both | What you want on screen. The choice is kept for the next start |
+| Screen 1, Screen 2… | Shown when several screens are plugged in: each one has its own theme, panels and bar |
 | Arrange in full screen | Opens the editor on the whole screen |
-| Animated taskbar | Turns the bar on or off; **Bar settings** opens its tab |
+| Animated taskbar | Shows how the bar is set; **Bar settings** opens its tab |
 | See on the desktop | Minimises all windows |
 | Your themes | Click to choose; hover, then use the **bin** to delete (it goes to the Windows Recycle Bin) |
 | Effects and smoothness | Strength of the animations, frames per second when idle and under load |
@@ -51,7 +52,13 @@ In the editor:
 - **blue lines** appear when an edge or a centre lines up: the panel snaps to it;
 - **Save** keeps the layout, **Cancel** (or Esc) goes back.
 
-**The taskbar follows too.** The animated taskbar is part of DragonPulse: it takes the colours and the frame of your themes by itself, including the ones made with the AI kit. In the **Bar** tab, choose **Added** (alongside the Windows taskbar) or **Replaces**, then its side. If it covers info panels, **Clear the windows** moves them beside it. The switches choose what it shows, such as PC stats and the CPU and GPU temperatures. Keep the look on “Same as the background” so it changes along with your wallpaper, or choose one theme.
+**The taskbar follows too.** The animated taskbar is part of DragonPulse: it takes the colours and the frame of your themes by itself, including the ones made with the AI kit. In the **Bar** tab, choose **Added** (alongside the Windows taskbar) or **Replaces**, then its side. If it covers info panels, **Clear the windows** moves them beside it. The switches choose what it shows, such as PC stats and the CPU and GPU temperatures. Keep the look on “Same as the background” so it changes along with your wallpaper, or choose one theme. The programs you pinned in Windows are there from the start: drop another one on the bar to add it, right-click to remove it.
+
+**It changes as you watch.** The real bar follows every setting. Nothing is kept until you click **Save**: close the window and it goes back to how it was.
+
+**One bar per screen.** In the **Bar** tab, choose **Screen 2**: **Same as screen 1**, **Off**, or its own settings. Shortcuts stay the same everywhere.
+
+**With fences on the desktop.** PecoFence fences move beside the bar by themselves. For Stardock Fences, the **Bar** tab tells you which fence is covered: save, then drag it up.
 
 ## The ideal image
 

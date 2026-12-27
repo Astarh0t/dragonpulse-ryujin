@@ -22,9 +22,10 @@ Il suffit d'**une seule image**. Le logiciel la met à la taille de l'écran, l'
 |---|---|
 | Fond d'écran, Barre | Les deux onglets, en haut. Le point vert dit ce qui est en marche |
 | Grand aperçu | Votre écran en petit : le fond, ses fenêtres et la barre. Glissez les cercles pour placer les jauges, molette pour leur taille |
-| Écran 1, Écran 2… | Apparaît quand plusieurs écrans sont branchés : chacun a son thème et ses fenêtres |
+| Fond, Barre, Les deux | Ce que vous voulez à l'écran. Le choix est gardé au prochain démarrage |
+| Écran 1, Écran 2… | Apparaît quand plusieurs écrans sont branchés : chacun a son thème, ses fenêtres et sa barre |
 | Disposer en plein écran | Ouvre l'éditeur sur tout l'écran (aussi en cliquant sur l'aperçu) |
-| Barre des tâches animée | Allume ou éteint la barre ; **Régler la barre** ouvre son onglet |
+| Barre des tâches animée | Dit comment la barre est réglée ; **Régler la barre** ouvre son onglet |
 | Voir sur le bureau | Réduit toutes les fenêtres |
 | Vos fonds | Cliquez pour choisir ; survolez puis la **corbeille** pour supprimer (le dossier part dans la corbeille de Windows, récupérable) |
 | Effets et fluidité | Force des animations, images par seconde au calme et en charge |
@@ -57,7 +58,13 @@ Coût : environ 1 % d'un cœur du processeur pour 8 à 9 fenêtres.
 
 **Chaque thème habille ses fenêtres.** Un fond créé avec l'IA peut choisir l'allure de ses fenêtres et du contour des Fences : néon pour un thème cyberpunk, verre doux, simple filet, texte seul, ou un **vrai cadre dessiné** (branches et feuilles pour la nature, pierre gravée, or ancien…), une police assortie (moderne, élégante, manuscrite…), et l'allure des graphiques : petits carrés, formes lisses et fluides, ou mémoire remplie d'eau qui ondule (exemple : **Abysses**). Demandez-le simplement à l'IA en décrivant votre thème : le kit lui explique comment faire. Exemple fourni : **Forêt enchantée**.
 
-**La barre suit aussi.** La barre des tâches animée fait partie de DragonPulse Ryujin : elle prend toute seule les couleurs et le cadre de vos thèmes, y compris ceux créés avec le kit. Dans l'onglet **Barre**, choisissez **Ajoutée** (en plus de celle de Windows) ou **Remplace**, puis son côté. Si elle couvre des fenêtres d'informations, **Dégager les fenêtres** les range à côté. Sous **Contenu**, choisissez ce qu'elle montre, par exemple les mesures du PC et les températures du processeur et de la carte graphique. Laissez l'habit sur « Comme le fond » pour qu'elle change en même temps que le fond, ou choisissez un thème précis.
+**La barre suit aussi.** La barre des tâches animée fait partie de DragonPulse Ryujin : elle prend toute seule les couleurs et le cadre de vos thèmes, y compris ceux créés avec le kit. Dans l'onglet **Barre**, choisissez **Ajoutée** (en plus de celle de Windows) ou **Remplace**, puis son côté. Si elle couvre des fenêtres d'informations, **Dégager les fenêtres** les range à côté. Sous **Contenu**, choisissez ce qu'elle montre, par exemple les mesures du PC et les températures du processeur et de la carte graphique. Laissez l'habit sur « Comme le fond » pour qu'elle change en même temps que le fond, ou choisissez un thème précis. Vos programmes épinglés dans Windows y sont dès le départ : glissez-en un autre sur la barre pour l'ajouter, clic droit pour le retirer.
+
+**Elle change sous vos yeux.** La vraie barre suit chaque réglage. Rien n'est gardé avant **Enregistrer** : fermez la fenêtre, et elle redevient comme avant.
+
+**Une barre par écran.** Dans l'onglet **Barre**, choisissez **Écran 2** : **Comme l'écran 1**, **Éteinte**, ou ses propres réglages. Les raccourcis restent les mêmes partout.
+
+**Avec des cadres sur le bureau.** Ceux de PecoFence se placent tout seuls à côté de la barre. Pour Stardock Fences, l'onglet **Barre** vous dit quel cadre est couvert : enregistrez, puis glissez-le vers le haut.
 
 ## Le format idéal (le plus léger)
 

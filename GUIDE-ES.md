@@ -22,9 +22,10 @@
 |---|---|
 | Fondo, Barra | Las dos pestañas de arriba. Un punto verde indica lo que está en marcha |
 | Vista previa grande | Tu pantalla en pequeño: el fondo, sus ventanas y la barra. Arrastra los círculos para colocar los indicadores, rueda para el tamaño |
-| Pantalla 1, Pantalla 2… | Aparece con varias pantallas conectadas: cada una tiene su tema y sus ventanas |
+| Fondo, Barra, Ambos | Lo que quieres en pantalla. La elección se conserva en el próximo inicio |
+| Pantalla 1, Pantalla 2… | Aparece con varias pantallas conectadas: cada una tiene su tema, sus ventanas y su barra |
 | Colocar a pantalla completa | Abre el editor en toda la pantalla |
-| Barra de tareas animada | Enciende o apaga la barra; **Ajustar la barra** abre su pestaña |
+| Barra de tareas animada | Indica cómo está ajustada la barra; **Ajustar la barra** abre su pestaña |
 | Ver en el escritorio | Minimiza todas las ventanas |
 | Tus fondos | Haz clic para elegir; pasa el ratón y usa la **papelera** para eliminar (va a la papelera de Windows) |
 | Efectos y fluidez | Fuerza de las animaciones, imágenes por segundo en reposo y en carga |
@@ -51,7 +52,13 @@ En el editor:
 - aparecen **líneas azules** cuando un borde o un centro queda alineado: la ventana se ajusta a ellas;
 - **Guardar** conserva la disposición, **Cancelar** (o Esc) vuelve atrás.
 
-**La barra también acompaña.** La barra de tareas animada forma parte de DragonPulse: toma sola los colores y el marco de tus temas, incluidos los creados con el kit para IA. En la pestaña **Barra**, elige **Añadida** (además de la de Windows) o **Reemplaza**, y después su lado. Si tapa ventanas de información, **Despejar las ventanas** las coloca al lado. En **Contenido** eliges lo que muestra, como las mediciones del PC y las temperaturas del procesador y de la tarjeta gráfica. Deja el aspecto en «Como el fondo» para que cambie a la vez que tu fondo, o elige un tema concreto.
+**La barra también acompaña.** La barra de tareas animada forma parte de DragonPulse: toma sola los colores y el marco de tus temas, incluidos los creados con el kit para IA. En la pestaña **Barra**, elige **Añadida** (además de la de Windows) o **Reemplaza**, y después su lado. Si tapa ventanas de información, **Despejar las ventanas** las coloca al lado. En **Contenido** eliges lo que muestra, como las mediciones del PC y las temperaturas del procesador y de la tarjeta gráfica. Deja el aspecto en «Como el fondo» para que cambie a la vez que tu fondo, o elige un tema concreto. Los programas anclados en Windows ya están ahí desde el principio: arrastra otro a la barra para añadirlo, clic derecho para quitarlo.
+
+**Cambia ante tus ojos.** La barra real sigue cada ajuste. Nada se guarda hasta pulsar **Guardar**: cierra la ventana y vuelve a estar como antes.
+
+**Una barra por pantalla.** En la pestaña **Barra**, elige **Pantalla 2**: **Como la pantalla 1**, **Apagada** o sus propios ajustes. Los accesos directos son los mismos en todas.
+
+**Con marcos en el escritorio.** Los de PecoFence se colocan solos junto a la barra. Con Stardock Fences, la pestaña **Barra** te dice qué marco queda tapado: guarda y arrástralo hacia arriba.
 
 ## La imagen ideal
 
